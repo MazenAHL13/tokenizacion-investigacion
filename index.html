@@ -1,0 +1,701 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tokenización en energía, centros de datos, infraestructura y commodities · Qué ya funciona</title>
+<meta name="description" content="Investigación: casos reales de tokenización en energía, centros de datos, infraestructura y commodities, el marco en Bolivia y una propuesta de servicio.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script>document.documentElement.classList.add("js")</script>
+<style>
+:root{
+  --ink:#101418; --ink2:#3F4650; --ink3:#6B7280; --line:#10141814; --line2:#1014182e;
+  --bg:#FFFFFF; --band:#F4F3EF; --dark:#12161C;
+  --en:#E8590C; --en-s:#FFF0E6;
+  --dc:#0C8599; --dc-s:#E3F6F8;
+  --in:#3B5BDB; --in-s:#EAEEFF;
+  --co:#B8860B; --co-s:#FFF6DB;
+  --op:#2F9E44; --op-s:#E6F6EA; --pi:#E67700; --pi-s:#FFF1DC;
+  --mark:#FFE066;
+  --ease:cubic-bezier(.23,1,.32,1);
+  --r:18px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;font-family:"Instrument Sans",system-ui,sans-serif;color:var(--ink);background:var(--bg);font-size:18px;line-height:1.6;overflow-x:hidden}
+h1,h2,h3,h4{margin:0;font-weight:600;letter-spacing:-.03em;line-height:1.08}
+h2{font-size:clamp(34px,5vw,56px)}
+h3{font-size:22px;letter-spacing:-.015em;line-height:1.25}
+p{margin:0}
+a{color:inherit}
+mark{background:linear-gradient(transparent 55%,var(--mark) 55%);color:inherit;padding:0 2px}
+:focus-visible{outline:3px solid var(--in);outline-offset:3px;border-radius:6px}
+.wrap{max-width:1200px;margin:0 auto;padding:0 20px}
+section{padding:80px 0;scroll-margin-top:60px}
+.band{background:var(--band)}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--ink3);margin-bottom:14px}
+.lead{font-size:20px;color:var(--ink2);max-width:62ch;margin-top:16px}
+.src{font-size:13px;color:var(--ink3);text-decoration:none;border-bottom:1px solid var(--line2)}
+.src:hover{color:var(--ink);border-color:var(--ink)}
+.num{font-variant-numeric:tabular-nums}
+
+/* Estados */
+.st{display:inline-flex;align-items:center;gap:6px;font-size:12.5px;font-weight:600;padding:4px 10px;border-radius:999px;white-space:nowrap;line-height:1.2}
+.st::before{content:"";width:7px;height:7px;border-radius:50%;background:currentColor}
+.st-op{background:var(--op-s);color:var(--op)}
+.st-pi{background:var(--pi-s);color:var(--pi)}
+.st-id{background:#F1F2F4;color:var(--ink3)}
+.st-ref{background:transparent;color:var(--ink3);box-shadow:inset 0 0 0 1px var(--line2)}
+.st-ref::before{display:none}
+
+/* Nav */
+header{position:sticky;top:0;z-index:30;background:#ffffffe6;backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;gap:20px;height:58px}
+.nav .logo{font-weight:700;letter-spacing:-.02em;text-decoration:none;white-space:nowrap}
+.nav .logo span{color:var(--ink3);font-weight:500}
+.nav nav{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;margin-left:auto}
+.nav nav::-webkit-scrollbar{display:none}
+.nav nav a{font-size:14.5px;font-weight:500;color:var(--ink2);text-decoration:none;padding:7px 12px;border-radius:999px;white-space:nowrap}
+.nav nav a:hover,.nav nav a.cur{background:var(--band);color:var(--ink)}
+#progress{position:fixed;top:0;left:0;height:3px;background:var(--ink);width:0;z-index:40}
+
+/* Hero */
+.hero{padding:64px 0 56px}
+.hero h1{font-size:clamp(40px,7.4vw,84px);max-width:15ch}
+.hero h1 .hl{background:linear-gradient(transparent 60%,var(--mark) 60%)}
+.stats{display:grid;grid-template-columns:repeat(2,1fr);gap:1px;background:var(--line);border:1px solid var(--line);border-radius:var(--r);overflow:hidden;margin-top:48px}
+.stat{background:#fff;padding:22px 20px}
+.stat .v{font-size:clamp(30px,3.8vw,44px);white-space:nowrap;font-weight:600;letter-spacing:-.04em;line-height:1}
+.stat .l{font-size:15px;color:var(--ink2);margin-top:10px;line-height:1.4}
+.stat .src{display:inline-block;margin-top:8px}
+.sector-chips{display:flex;flex-wrap:wrap;gap:10px;margin-top:28px}
+.chip{display:inline-flex;align-items:center;gap:10px;padding:10px 16px 10px 12px;border-radius:999px;border:1px solid var(--line2);background:#fff;font:600 15px inherit;font-family:inherit;color:var(--ink);cursor:pointer;text-decoration:none;transition:transform .2s var(--ease),background .2s}
+.chip:hover{transform:translateY(-1px)}
+.chip:active{transform:scale(.97)}
+.chip i{width:12px;height:12px;border-radius:4px;display:inline-block}
+.chip b{font-weight:500;color:var(--ink3)}
+
+/* Claves */
+.keys{display:grid;gap:16px;margin-top:40px;counter-reset:k}
+.key{background:#fff;border-radius:var(--r);padding:26px 26px 24px;border:1px solid var(--line);position:relative}
+.key::before{counter-increment:k;content:counter(k);position:absolute;top:22px;right:24px;font-size:56px;font-weight:600;color:#10141812;line-height:1}
+.key h3{font-size:24px;max-width:18ch}
+.key p{color:var(--ink2);margin-top:10px;font-size:17px}
+
+/* Explorador de casos */
+.filters{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:32px}
+.filters button{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--line2);background:#fff;border-radius:999px;padding:9px 15px;font:600 15px inherit;font-family:inherit;color:var(--ink2);cursor:pointer;transition:background .2s var(--ease),color .2s,border-color .2s}
+.filters button i{width:10px;height:10px;border-radius:3px}
+.filters button .c{font-weight:500;color:var(--ink3);font-size:13px}
+.filters button[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:#fff}
+.filters button[aria-pressed="true"] .c{color:#ffffffb0}
+.filters .sep{width:1px;height:26px;background:var(--line2);margin:0 6px}
+.toggle{display:inline-flex;align-items:center;gap:10px;font-size:15px;font-weight:600;color:var(--ink2);cursor:pointer;user-select:none}
+.toggle input{appearance:none;width:42px;height:24px;border-radius:999px;background:#D7D9DD;position:relative;cursor:pointer;transition:background .2s;margin:0}
+.toggle input::after{content:"";position:absolute;top:3px;left:3px;width:18px;height:18px;border-radius:50%;background:#fff;transition:transform .25s var(--ease);box-shadow:0 1px 2px #0003}
+.toggle input:checked{background:var(--op)}
+.toggle input:checked::after{transform:translateX(18px)}
+.result-count{font-size:15px;color:var(--ink3);margin-top:18px}
+.cases{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,360px),1fr));gap:16px;margin-top:16px}
+.case{--c:var(--ink);--cs:#f4f4f4;background:#fff;border-radius:var(--r);border:1px solid var(--line);padding:22px;display:flex;flex-direction:column;gap:14px;position:relative;overflow:hidden;transition:transform .35s var(--ease),box-shadow .35s var(--ease),opacity .3s}
+.case::before{content:"";position:absolute;left:0;top:0;right:0;height:5px;background:var(--c)}
+.case:hover{transform:translateY(-3px);box-shadow:0 18px 40px -22px #10141840}
+.case[hidden]{display:none}
+.case .top{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:13.5px;font-weight:600;color:var(--c)}
+.case .top .where{color:var(--ink3);font-weight:500}
+.case h3{font-size:24px}
+.case .org{font-size:14.5px;color:var(--ink3);margin-top:2px}
+.case .fact{font-size:20px;font-weight:600;letter-spacing:-.02em;line-height:1.2;background:var(--cs);color:var(--ink);padding:12px 14px;border-radius:12px}
+.flow{display:flex;flex-wrap:wrap;align-items:center;gap:6px;font-size:13.5px;font-weight:500}
+.flow span{padding:6px 10px;border-radius:8px;background:#F4F5F6;color:var(--ink2)}
+.flow span:last-child{background:var(--c);color:#fff}
+.flow em{font-style:normal;color:var(--ink3);font-size:15px}
+.blk small{display:block;font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--c);margin-bottom:3px}
+.blk p{font-size:16px;color:var(--ink2);line-height:1.5}
+.blk.why{background:var(--cs);border-radius:12px;padding:12px 14px}
+.blk.why p{color:var(--ink)}
+.gloss{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr));gap:10px;margin-top:28px}
+.gloss div{background:var(--band);border-radius:14px;padding:14px 16px}
+.gloss b{display:block;font-size:16px}
+.gloss span{display:block;font-size:15px;color:var(--ink2);line-height:1.45;margin-top:3px}
+.gloss-t{font-size:15px;font-weight:600;color:var(--ink3);margin-top:36px}
+.case .lesson{font-size:16px;font-weight:600;border-top:1px solid var(--line);padding-top:12px;margin-top:auto}
+.case .lesson small{display:block;font-size:12px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--ink3);margin-bottom:2px}
+.en{--c:var(--en);--cs:var(--en-s)} .dc{--c:var(--dc);--cs:var(--dc-s)} .in{--c:var(--in);--cs:var(--in-s)} .co{--c:var(--co);--cs:var(--co-s)}
+
+/* Sectores */
+.sector{--c:var(--ink);--cs:#f4f4f4;padding:72px 0;border-top:1px solid var(--line)}
+.sector .eyebrow{color:var(--c)}
+.sector .eyebrow i{width:12px;height:12px;border-radius:4px;background:var(--c)}
+.sec-grid{display:grid;gap:36px;margin-top:32px}
+.panel{background:var(--cs);border-radius:var(--r);padding:26px}
+.panel h4{font-size:15px;font-weight:600;letter-spacing:0;color:var(--ink2);margin-bottom:18px}
+.bars{display:grid;gap:14px}
+.bar{display:grid;grid-template-columns:56px 1fr;gap:12px;align-items:center;font-size:15px;font-weight:600}
+.bar .track{height:44px;border-radius:10px;background:#ffffffa0;overflow:hidden}
+.bar .fill{height:100%;background:var(--c);border-radius:10px;display:flex;align-items:center;justify-content:flex-end;padding:0 14px;color:#fff;font-size:18px;font-weight:600;width:0;transition:width 1.2s var(--ease)}
+.bar.light .fill{background:color-mix(in srgb,var(--c) 45%,white);color:var(--ink)}
+.in-view .bar .fill{width:var(--w)}
+.panel .cap{font-size:14px;color:var(--ink2);margin-top:16px}
+.bignum{font-size:clamp(44px,6vw,72px);font-weight:600;letter-spacing:-.045em;line-height:1;color:var(--c)}
+.uses{display:grid;gap:0}
+.use{display:grid;grid-template-columns:1fr auto;gap:4px 16px;padding:14px 0;border-bottom:1px solid var(--line)}
+.use:first-child{border-top:1px solid var(--line2)}
+.use b{font-weight:600;font-size:17px}
+.use span{grid-column:1;font-size:15px;color:var(--ink3)}
+.use .st{grid-column:2;grid-row:1/3;align-self:center}
+.problems{display:grid;gap:12px}
+.problem{display:grid;grid-template-columns:auto 1fr;gap:16px;align-items:baseline;background:#fff;border-radius:14px;padding:16px 18px}
+.problem .v{font-size:32px;font-weight:600;letter-spacing:-.04em;color:var(--c);white-space:nowrap}
+.problem p{font-size:15.5px;color:var(--ink2);line-height:1.4}
+.callout{border-left:4px solid var(--c);background:#fff;padding:16px 20px;border-radius:0 14px 14px 0;font-size:17px;font-weight:500;margin-top:16px}
+.risks{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.risks span{font-size:14px;font-weight:500;padding:6px 12px;border-radius:999px;background:#fff;color:var(--ink2);border:1px solid var(--line)}
+
+/* Demo */
+.dark{background:var(--dark);color:#fff}
+.dark .lead,.dark .eyebrow{color:#AEB4BE}
+.dark mark{background:linear-gradient(transparent 55%,#3B5BDB 55%)}
+.lane-wrap{margin-top:36px;display:grid;gap:12px}
+.lanes{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.lane{background:#1C222B;border-radius:16px;padding:14px;min-height:220px;display:flex;flex-direction:column;gap:8px}
+.lane h4{font-size:13px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:#AEB4BE;margin-bottom:4px;display:flex;justify-content:space-between}
+.tok{background:#fff;color:var(--ink);border-radius:10px;padding:9px 11px;font-size:13.5px;font-weight:600;line-height:1.3;animation:pop .45s var(--ease)}
+.tok small{display:block;font-weight:500;color:var(--ink3);font-size:12px}
+.tok.reading{background:#2A313C;color:#DDE1E7}
+.tok.reading small{color:#9AA2AE}
+.tok.retired{background:#2F9E44;color:#fff}
+.tok.retired small{color:#E6F6EA}
+.tok button{margin-top:7px;width:100%;border:0;border-radius:7px;padding:6px;font:600 12.5px inherit;font-family:inherit;background:var(--ink);color:#fff;cursor:pointer}
+.tok button:hover{background:#3B5BDB}
+.tok.retired button{background:#ffffff30}
+@keyframes pop{from{opacity:0;transform:translateY(8px) scale(.96)}to{opacity:1;transform:none}}
+.demo-bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.btn{display:inline-flex;align-items:center;gap:8px;border:0;border-radius:999px;padding:12px 20px;font:600 15.5px/1 inherit;font-family:inherit;cursor:pointer;transition:transform .2s var(--ease),background .2s,opacity .2s}
+.btn:active{transform:scale(.97)}
+.btn-w{background:#fff;color:var(--ink)}
+.btn-o{background:transparent;color:#fff;box-shadow:inset 0 0 0 1px #ffffff40}
+.btn[disabled]{opacity:.35;cursor:not-allowed}
+.sim{font-size:13px;font-weight:600;color:#FFD43B;background:#FFD43B1a;padding:6px 12px;border-radius:999px}
+.toast{min-height:28px;font-size:15px;font-weight:500;color:#AEB4BE}
+.toast.err{color:#FF8787}
+.toast.ok{color:#8CE99A}
+.limit{margin-top:28px;display:grid;grid-template-columns:auto 1fr;gap:16px;align-items:start;background:#1C222B;border-radius:16px;padding:20px 22px;max-width:820px}
+.limit .ic{width:36px;height:36px;border-radius:10px;background:#FFD43B;color:var(--ink);display:grid;place-items:center;font-weight:700;font-size:20px}
+.limit p{font-size:17px;color:#DDE1E7}
+.limit strong{color:#fff}
+
+/* Quiz */
+.quiz{display:grid;gap:10px;margin-top:32px;max-width:860px}
+.q{display:grid;grid-template-columns:1fr auto;gap:14px;align-items:center;background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px 18px;transition:border-color .2s}
+.q.yes{border-color:var(--op)} .q.no{border-color:var(--en)}
+.q p{font-weight:500;font-size:17px}
+.yn{display:flex;gap:6px}
+.yn button{border:1px solid var(--line2);background:#fff;border-radius:999px;padding:8px 16px;font:600 15px inherit;font-family:inherit;cursor:pointer;color:var(--ink2)}
+.yn button[aria-pressed="true"][data-v="1"]{background:var(--op);border-color:var(--op);color:#fff}
+.yn button[aria-pressed="true"][data-v="0"]{background:var(--en);border-color:var(--en);color:#fff}
+.verdict{margin-top:16px;max-width:860px;border-radius:var(--r);padding:24px 26px;background:var(--ink);color:#fff;transition:background .3s}
+.verdict h3{font-size:26px}
+.verdict p{color:#C9CDD3;margin-top:8px}
+.verdict.go{background:var(--op)} .verdict.go p{color:#E6F6EA}
+
+/* Bolivia */
+.prio{display:grid;gap:10px;margin-top:32px}
+.prow{display:grid;gap:10px;background:#fff;border:1px solid var(--line);border-radius:16px;padding:18px 20px}
+.prow .h{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.prow .h b{font-size:19px}
+.meter{display:flex;gap:4px;align-items:center}
+.meter i{width:26px;height:10px;border-radius:3px;background:#E4E6EA}
+.meter i.on{background:var(--ink)}
+.meter span{font-size:14px;font-weight:600;margin-left:8px;min-width:78px}
+.prow .o{font-weight:500}
+.prow .w{font-size:15.5px;color:var(--ink2)}
+.law{display:grid;gap:10px;margin-top:20px}
+.law div{display:grid;grid-template-columns:130px 1fr;gap:14px;font-size:16px;padding:12px 0;border-bottom:1px solid var(--line)}
+.law b{font-weight:600}
+.law span{color:var(--ink2)}
+.alert{background:var(--mark);border-radius:16px;padding:20px 22px;margin-top:24px;font-size:17px}
+.alert strong{display:block;font-size:13px;letter-spacing:.06em;text-transform:uppercase;margin-bottom:4px}
+.region{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:10px;margin-top:18px}
+.region div{background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px 16px}
+.region b{display:block;font-size:16px}
+.region span{font-size:14.5px;color:var(--ink2);line-height:1.4;display:block;margin-top:4px}
+
+/* Propuesta */
+.pos{display:grid;gap:16px;margin-top:32px}
+.pos > div{border-radius:var(--r);padding:24px 26px}
+.pos .yes{background:var(--op-s)} .pos .no{background:#F4F5F6}
+.pos h3{display:flex;align-items:center;gap:10px}
+.pos h3 i{font-style:normal;width:28px;height:28px;border-radius:8px;display:grid;place-items:center;font-size:16px;color:#fff}
+.pos .yes h3 i{background:var(--op)} .pos .no h3 i{background:var(--ink3)}
+.pos ul{margin:14px 0 0;padding:0;list-style:none;display:grid;gap:8px}
+.pos li{font-size:17px;padding-left:18px;position:relative;color:var(--ink2)}
+.pos li::before{content:"";position:absolute;left:0;top:.7em;width:8px;height:2px;background:currentColor}
+.steps{display:grid;gap:0;margin-top:40px;counter-reset:s}
+.stp{display:grid;grid-template-columns:52px 1fr;gap:16px;padding-bottom:26px;position:relative}
+.stp::before{content:"";position:absolute;left:25px;top:52px;bottom:0;width:2px;background:var(--line2)}
+.stp:last-child::before{display:none}
+.stp .n{width:52px;height:52px;border-radius:50%;background:var(--ink);color:#fff;display:grid;place-items:center;font-weight:600;font-size:18px}
+.stp:first-child .n{background:var(--op)}
+.stp h3{margin-top:4px}
+.stp p{color:var(--ink2);font-size:16.5px;margin-top:4px}
+.stp .t{display:inline-block;font-size:13px;font-weight:600;color:var(--ink3);margin-top:6px}
+.reco{margin-top:24px;background:var(--ink);color:#fff;border-radius:var(--r);padding:30px 28px}
+.reco .eyebrow{color:#AEB4BE}
+.reco h3{font-size:clamp(26px,3.4vw,38px);letter-spacing:-.03em;line-height:1.15;max-width:24ch}
+.reco p{color:#C9CDD3;margin-top:12px;max-width:62ch}
+
+details{border-top:1px solid var(--line2);padding:18px 0}
+details:last-of-type{border-bottom:1px solid var(--line2)}
+summary{cursor:pointer;font-weight:600;font-size:19px;list-style:none;display:flex;justify-content:space-between;align-items:center}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";font-size:26px;font-weight:400;transition:transform .3s var(--ease)}
+details[open] summary::after{transform:rotate(45deg)}
+.todo{margin:14px 0 0;padding-left:22px;color:var(--ink2);display:grid;gap:6px;font-size:16.5px}
+.refs{columns:2 280px;column-gap:40px;margin:14px 0 0;padding-left:22px;font-size:14.5px}
+.refs li{break-inside:avoid;margin-bottom:6px}
+.refs a{color:var(--ink2)}
+footer{padding:40px 0 56px;font-size:14px;color:var(--ink3);border-top:1px solid var(--line)}
+
+/* Revelado */
+.js .rv{opacity:0;transform:translateY(18px);transition:opacity .7s var(--ease),transform .7s var(--ease)}
+.js .rv.in-view{opacity:1;transform:none}
+
+@media (min-width:720px){
+  .wrap{padding:0 32px}
+  section{padding:110px 0}
+  .stats{grid-template-columns:repeat(4,1fr)}
+  .keys{grid-template-columns:1fr 1fr}
+  .pos{grid-template-columns:1fr 1fr}
+  .prow{grid-template-columns:200px 1fr 1.3fr;align-items:center;gap:20px}
+  .prow .h{flex-direction:column;align-items:flex-start;gap:8px}
+}
+@media (min-width:980px){
+  .sec-grid{grid-template-columns:1fr 1fr;align-items:start}
+  .bol-grid{display:grid;grid-template-columns:1.4fr 1fr;gap:48px;align-items:start}
+}
+@media (max-width:719px){
+  .lanes{grid-template-columns:1fr 1fr}
+  .lane{min-height:140px}
+  .filters .sep{display:none}
+  .nav .logo span{display:none}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{transition:none!important;animation:none!important}
+  .js .rv{opacity:1;transform:none}
+}
+</style>
+</head>
+<body>
+<div id="progress"></div>
+<header>
+  <div class="wrap nav">
+    <a class="logo" href="#top">Tokenización <span>· investigación</span></a>
+    <nav aria-label="Secciones">
+      <a href="#casos">Casos</a>
+      <a href="#sector-dc">Centros de datos</a>
+      <a href="#sector-en">Energía</a>
+      <a href="#sector-co">Commodities</a>
+      <a href="#como">Cómo funciona</a>
+      <a href="#bolivia">Bolivia</a>
+      <a href="#propuesta">Propuesta</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+
+<!-- HERO -->
+<section class="hero">
+  <div class="wrap">
+    <p class="eyebrow">Investigación · Corte 23 de diciembre de 2026</p>
+    <h1>La tokenización <span class="hl">ya funciona</span> en energía y materias primas</h1>
+    <p class="lead">Revisamos qué se está haciendo en el mundo en <strong>energía, centros de datos, infraestructura y commodities</strong>, qué permite la regulación en Bolivia y cómo podría ofrecerlo WaveWare Solutions.</p>
+    <div class="sector-chips" id="hero-chips"></div>
+    <div class="stats">
+      <div class="stat"><div class="v num" id="n-op">–</div><p class="l">casos <strong>operando hoy</strong> entre los analizados</p></div>
+      <div class="stat"><div class="v num">2×</div><p class="l">consumo eléctrico de centros de datos: 485 → ~950 TWh entre 2025 y 2030</p><a class="src" href="https://iea.blob.core.windows.net/assets/3179f7f8-01f6-4dd6-bffa-c9f7b73f1dc9/KeyQuestionsonEnergyandAI.pdf" target="_blank" rel="noopener">IEA ↗</a></div>
+      <div class="stat"><div class="v num">US$5.000M</div><p class="l">aprox. en materias primas tokenizadas, <strong>casi todo oro</strong></p><a class="src" href="https://onino.io/blog/how-to-tokenize-precious-metals-and-commodities" target="_blank" rel="noopener">Onino ↗</a></div>
+      <div class="stat"><div class="v num">DS 5384</div><p class="l">Bolivia ya reconoce los <strong>activos tokenizados</strong> (2025), con supervisión de ASFI</p><a class="src" href="https://www.asfi.gob.bo/sites/default/files/2025-08/Decreto%20Supremo%20N%C2%B0%205384%20de%20fecha%207%20de%20mayo%20de%202025.pdf" target="_blank" rel="noopener">ASFI ↗</a></div>
+    </div>
+  </div>
+</section>
+
+<!-- CLAVES -->
+<section class="band" id="claves">
+  <div class="wrap">
+    <p class="eyebrow">En 30 segundos</p>
+    <h2 class="rv">Cuatro conclusiones</h2>
+    <div class="keys">
+      <div class="key rv"><h3>Sirve para <mark>registrar, comprobar y repartir</mark></h3><p>Funciona cuando varias partes necesitan confiar en el mismo registro. No genera energía ni construye redes.</p></div>
+      <div class="key rv"><h3>Ya hay <mark>usos reales</mark> en la región</h3><p>Energía en Argentina (Enertoken), fondos en Brasil (CSD BR) y grano (Agrotoken). En commodities domina el oro.</p></div>
+      <div class="key rv"><h3>El punto débil es <mark>el dato de entrada</mark></h3><p>La blockchain no verifica que una lectura o un lote sean reales. Hacen falta medidores, almacenes o auditores confiables.</p></div>
+      <div class="key rv"><h3>Empezar por <mark>trazabilidad y certificados</mark></h3><p>Es la oportunidad con menos carga regulatoria para un proveedor de tecnología. Requiere confirmación legal.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- CASOS -->
+<section id="casos">
+  <div class="wrap">
+    <p class="eyebrow">Lo que ya se está haciendo</p>
+    <h2 class="rv">Casos reales, por sector</h2>
+    <p class="lead rv">Cada caso responde tres preguntas: <mark>qué problema había</mark>, qué hicieron y <mark>por qué la tokenización ayuda</mark> (o no). Filtra por sector o muestra solo lo que ya está en operación.</p>
+    <p class="gloss-t">Antes de leer: seis palabras que vas a ver</p>
+    <div class="gloss" id="gloss"></div>
+    <div class="filters" id="filters" role="group" aria-label="Filtrar casos"></div>
+    <p class="result-count" id="count" aria-live="polite"></p>
+    <div class="cases" id="cases"></div>
+    <p class="result-count" style="margin-top:22px"><span class="st st-op">Operando</span> sistema en funcionamiento según fuentes publicadas &nbsp; <span class="st st-pi">Piloto</span> en pruebas o anunciado &nbsp; <span class="st st-ref">Referencia</span> no es tokenización, pero es relevante. Ninguno es cliente de WaveWare.</p>
+  </div>
+</section>
+
+<!-- SECTOR: CENTROS DE DATOS -->
+<section class="sector band dc" id="sector-dc">
+  <div class="wrap">
+    <p class="eyebrow"><i></i>Sector · Centros de datos</p>
+    <h2 class="rv">La demanda eléctrica se duplica. Probar qué energía se usa será clave.</h2>
+    <div class="sec-grid">
+      <div>
+        <div class="panel rv chart">
+          <h4>Consumo eléctrico mundial de centros de datos (TWh)</h4>
+          <div class="bars">
+            <div class="bar light"><span>2025</span><div class="track"><div class="fill num" style="--w:51%">485</div></div></div>
+            <div class="bar"><span>2030</span><div class="track"><div class="fill num" style="--w:100%">~950</div></div></div>
+          </div>
+          <p class="cap">Proyección de la IEA. <a class="src" href="https://iea.blob.core.windows.net/assets/3179f7f8-01f6-4dd6-bffa-c9f7b73f1dc9/KeyQuestionsonEnergyandAI.pdf" target="_blank" rel="noopener">Fuente ↗</a></p>
+        </div>
+        <div class="panel rv chart" style="margin-top:14px">
+          <h4>Demanda de centros de datos en Chile (MW)</h4>
+          <div class="bars">
+            <div class="bar light"><span>2026</span><div class="track"><div class="fill num" style="--w:40%">552</div></div></div>
+            <div class="bar"><span>2030</span><div class="track"><div class="fill num" style="--w:100%">1.381</div></div></div>
+          </div>
+          <p class="cap">Estimación del coordinador eléctrico. <a class="src" href="https://www.bnamericas.com/en/news/open-letter-chile-and-the-ai-economy-the-energy-challenge-of-data-centers" target="_blank" rel="noopener">Fuente ↗</a></p>
+        </div>
+      </div>
+      <div class="rv">
+        <h3 style="margin-bottom:14px">Usos posibles</h3>
+        <div class="uses" data-uses="dc"></div>
+        <p class="callout"><mark>CoreWeave</mark> obtuvo USD 8.500 M respaldados por GPU y contratos: el cómputo ya funciona como garantía, aunque sin token.</p>
+        <div class="risks"><span>Depreciación del hardware</span><span>Impago</span><span>Uso difícil de verificar</span><span>Posible valor regulado</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SECTOR: ENERGÍA -->
+<section class="sector en" id="sector-en">
+  <div class="wrap">
+    <p class="eyebrow"><i></i>Sector · Energía e infraestructura</p>
+    <h2 class="rv">Funciona para contratos y certificados. No resuelve la falta de redes.</h2>
+    <div class="sec-grid">
+      <div class="rv">
+        <h3 style="margin-bottom:14px">Usos y su estado</h3>
+        <div class="uses" data-uses="en"></div>
+        <p class="callout">Enertoken (Argentina) ya opera contratos de energía con <mark>1 token = 1 MWh</mark> que se quema al consumirse.</p>
+      </div>
+      <div class="panel rv">
+        <h4>El problema de fondo es físico</h4>
+        <div class="problems">
+          <div class="problem"><span class="v num">3.000 GW</span><p>de proyectos renovables avanzados esperan conexión a la red</p></div>
+          <div class="problem"><span class="v num">~200 TWh</span><p>de solar y eólica se recortaron en 2025</p></div>
+          <div class="problem"><span class="v num">655 M</span><p>de personas no tienen electricidad</p></div>
+        </div>
+        <p class="callout" style="background:#fff">Aquí la tokenización <mark>ayuda poco: faltan redes</mark>.</p>
+        <p class="cap"><a class="src" href="https://www.iea.org/files/2e65f28e-b5f9-4f1b-86eb-942fc2946ceb/Renewables2026.pdf" target="_blank" rel="noopener">IEA Renewables 2026 ↗</a> · <a class="src" href="https://www.worldbank.org/en/news/press-release/2026/06/16/accelerating-universal-energy-access" target="_blank" rel="noopener">Banco Mundial ↗</a></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SECTOR: COMMODITIES -->
+<section class="sector band co" id="sector-co">
+  <div class="wrap">
+    <p class="eyebrow"><i></i>Sector · Commodities</p>
+    <h2 class="rv">Hoy es casi todo oro. Metales industriales y agro están empezando.</h2>
+    <div class="sec-grid">
+      <div class="panel rv">
+        <div class="bignum num">~USD 5.000 M</div>
+        <p style="margin-top:12px;font-size:18px;color:var(--ink2)">en materias primas tokenizadas, <strong>en su gran mayoría oro</strong>. El resto (metales industriales, granos) tiene mucho menos desarrollo.</p>
+        <h4 style="margin-top:24px;margin-bottom:0">Riesgos propios del sector</h4>
+        <div class="risks"><span>Existencia y calidad física</span><span>Doble pignoración</span><span>Custodia</span><span>Canje difícil en agro</span><span>Lavado de dinero (oro)</span></div>
+      </div>
+      <div class="rv">
+        <h3 style="margin-bottom:14px">Usos y su estado</h3>
+        <div class="uses" data-uses="co"></div>
+        <p class="callout">Para Bolivia, la <mark>trazabilidad de lote</mark> (soya, estaño, zinc, plata) es la oportunidad más cercana.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CÓMO FUNCIONA -->
+<section class="dark" id="como">
+  <div class="wrap">
+    <p class="eyebrow">Cómo funciona · pruébalo</p>
+    <h2 class="rv">Un certificado de energía, de la lectura al retiro</h2>
+    <p class="lead rv">Carga lecturas de un medidor, emite <mark>un token por cada bloque de energía</mark>, transfiérelo a un comprador y retíralo. Luego intenta usarlo otra vez.</p>
+    <div class="lane-wrap rv">
+      <div class="demo-bar">
+        <button class="btn btn-w" id="d-load">1 · Cargar lecturas</button>
+        <button class="btn btn-w" id="d-issue" disabled>2 · Emitir tokens</button>
+        <button class="btn btn-o" id="d-reset">Reiniciar</button>
+        <span class="sim">Simulación · sin blockchain ni dinero real</span>
+      </div>
+      <div class="lanes">
+        <div class="lane" data-lane="reading"><h4>Activo real <span class="num" data-n></span></h4></div>
+        <div class="lane" data-lane="issued"><h4>Emitido <span class="num" data-n></span></h4></div>
+        <div class="lane" data-lane="buyer"><h4>Comprador <span class="num" data-n></span></h4></div>
+        <div class="lane" data-lane="retired"><h4>Retirado <span class="num" data-n></span></h4></div>
+      </div>
+      <p class="toast" id="toast" aria-live="polite">Empieza con «Cargar lecturas».</p>
+    </div>
+    <div class="limit rv"><span class="ic">!</span><p><strong>El límite central:</strong> la cadena garantiza que un token no se use dos veces, pero <strong>no comprueba que la lectura del medidor sea cierta</strong>. Sin una fuente confiable, se registra con precisión un dato falso.</p></div>
+  </div>
+</section>
+
+<!-- PRUEBA DE UTILIDAD -->
+<section id="prueba">
+  <div class="wrap">
+    <p class="eyebrow">Antes de tokenizar</p>
+    <h2 class="rv">¿Realmente hace falta blockchain?</h2>
+    <p class="lead rv">Cuatro preguntas. Si fallan la 1 o la 2, <mark>una base de datos normal probablemente baste</mark>.</p>
+    <div class="quiz" id="quiz"></div>
+    <div class="verdict" id="verdict" aria-live="polite"><h3>Responde las cuatro preguntas</h3><p>El resultado aparece aquí.</p></div>
+  </div>
+</section>
+
+<!-- BOLIVIA -->
+<section class="band" id="bolivia">
+  <div class="wrap">
+    <p class="eyebrow">Bolivia y región</p>
+    <h2 class="rv">La agroindustria tiene la necesidad más urgente</h2>
+    <p class="lead rv">Prioridad por sector según nuestra valoración (aún sin entrevistas con clientes).</p>
+    <div class="prio" id="prio"></div>
+    <div class="bol-grid" style="margin-top:56px">
+      <div class="rv">
+        <h3>Marco regulatorio boliviano</h3>
+        <div class="law">
+          <div><b>BCB 082/2024</b><span>Levanta la prohibición de operar con activos virtuales.</span></div>
+          <div><b>DS 5384 (2025)</b><span>Define «activo tokenizado» y crea las Empresas de Tecnología Financiera, que necesitan licencia de ASFI como entidades financieras.</span></div>
+          <div><b>ASFI 373/2026</b><span>Reforma el reglamento. Hay un entorno controlado de pruebas.</span></div>
+          <div><b>Ley 1834</b><span>Si el token es un valor, aplica el Mercado de Valores.</span></div>
+          <div><b>UIF</b><span>Los proveedores de activos virtuales son sujetos obligados.</span></div>
+        </div>
+      </div>
+      <div class="rv">
+        <div class="alert"><strong>Pregunta legal abierta</strong>¿Necesita licencia un proveedor de software que solo sirve a entidades autorizadas? El decreto no lo aclara. Es la primera consulta a un abogado.</div>
+        <h3 style="margin-top:32px">Otros mercados</h3>
+        <div class="region" id="region"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROPUESTA -->
+<section id="propuesta">
+  <div class="wrap">
+    <p class="eyebrow">Propuesta para WaveWare Solutions</p>
+    <h2 class="rv">Proveedor de tecnología, no entidad financiera</h2>
+    <div class="pos">
+      <div class="yes rv"><h3><i>✓</i>Lo que hace</h3><ul><li>Diseño del caso de uso</li><li>Software e integración con medidores y ERP</li><li>Configuración de tokens y contratos</li><li>Paneles, seguridad y QA</li></ul></div>
+      <div class="no rv"><h3><i>✕</i>Lo que no hace sin licencia</h3><ul><li>Emitir valores</li><li>Custodiar fondos o claves de terceros</li><li>Intermediar</li><li>Prometer rendimientos</li></ul></div>
+    </div>
+    <div class="steps">
+      <div class="stp rv"><span class="n">1</span><div><h3>Diagnóstico</h3><p>Caso de uso, prueba de utilidad, mapa legal y de datos. Termina con una decisión: seguir o no.</p><span class="t">1 sprint · 2 semanas</span></div></div>
+      <div class="stp rv"><span class="n">2</span><div><h3>Prototipo</h3><p>Demo en red de pruebas con datos simulados, como el certificado de energía de arriba.</p><span class="t">2 a 3 sprints</span></div></div>
+      <div class="stp rv"><span class="n">3</span><div><h3>Plataforma</h3><p>Producción para un cliente autorizado: portal, integraciones, KYC de terceros y auditoría.</p><span class="t">Según alcance</span></div></div>
+      <div class="stp rv"><span class="n">4</span><div><h3>Operación</h3><p>Monitoreo, soporte y mejoras.</p><span class="t">Mensual</span></div></div>
+    </div>
+    <p class="result-count">Paquetes y duraciones: propuesta nuestra, a validar por el equipo. La red (XRP Ledger, compatible con Ethereum o permisionada) se elige en el diagnóstico.</p>
+    <div class="reco rv">
+      <p class="eyebrow">Recomendación</p>
+      <h3>Empezar con trazabilidad y certificados para agroindustria, minería y energía en Bolivia.</h3>
+      <p>Hay necesidad inmediata (EUDR, exportación minera), menos carga regulatoria que vender inversiones, y casos en la región que ya funcionan. Siguiente paso: consulta legal y entrevistas con 3 a 5 posibles clientes.</p>
+    </div>
+  </div>
+</section>
+
+<!-- PENDIENTES Y FUENTES -->
+<section class="band" style="padding:72px 0">
+  <div class="wrap">
+    <details>
+      <summary>Pendientes y limitaciones de la investigación</summary>
+      <ul class="todo">
+        <li>Consulta legal sobre el papel de WaveWare en Bolivia y Perú.</li>
+        <li>Verificar el estado del proyecto de Ley de Electricidad (mayo de 2026).</li>
+        <li>Confirmar la experiencia real de WaveWare en blockchain: su web no publica un caso de tokenización.</li>
+        <li>Entrevistar a 3 a 5 posibles clientes (agro, minería, energía).</li>
+        <li>Fuente primaria para Agrotoken y para la plataforma china de certificados de depósito.</li>
+        <li>Los análisis de billeteras del video de origen no se verificaron en la cadena; los logos de «socios» de Enerdex no prueban alianzas.</li>
+      </ul>
+    </details>
+    <details>
+      <summary>Fuentes</summary>
+      <ol class="refs" id="refs"></ol>
+    </details>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p>Contenido informativo. No es una oferta de inversión ni asesoría legal o financiera. Los casos citados pertenecen a sus titulares y no implican relación con WaveWare Solutions.</p>
+  </div>
+</footer>
+
+<script src="data.js"></script>
+<script>
+(function(){
+const D = window.DATA, $ = (s,r=document) => r.querySelector(s), $$ = (s,r=document) => [...r.querySelectorAll(s)];
+const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const ST = {op:"Operando", pi:"Piloto", id:"Idea", ref:"Referencia"};
+const st = e => `<span class="st st-${e}">${ST[e]}</span>`;
+const SC = {en:"var(--en)", dc:"var(--dc)", in:"var(--in)", co:"var(--co)"};
+
+/* Hero */
+$("#n-op").textContent = D.cases.filter(c => c.estado==="op").length;
+$("#hero-chips").innerHTML = Object.entries(D.sectors).map(([k,s]) =>
+  `<button class="chip" data-go="${k}"><i style="background:${SC[k]}"></i>${esc(s.name)} <b>${D.cases.filter(c=>c.sector===k).length} casos</b></button>`).join("");
+$("#hero-chips").addEventListener("click", e => { const b = e.target.closest("[data-go]"); if (!b) return; setFilter(b.dataset.go); $("#casos").scrollIntoView(); });
+
+/* Casos */
+$("#cases").innerHTML = D.cases.map(c => `
+  <article class="case ${c.sector}" data-s="${c.sector}" data-e="${c.estado}">
+    <div class="top"><span>${esc(D.sectors[c.sector].name)} · <span class="where">${esc(c.country)}</span></span>${st(c.estado)}</div>
+    <div><h3>${esc(c.name)}</h3><p class="org">${esc(c.org)}</p></div>
+    <p class="fact">${esc(c.plain)}</p>
+    <div class="flow" aria-label="Cómo funciona, paso a paso">${c.flow.map(esc).map(f=>`<span>${f}</span>`).join("<em>→</em>")}</div>
+    <div class="blk"><small>El problema</small><p>${esc(c.problem)}</p></div>
+    <div class="blk"><small>Qué hicieron</small><p>${esc(c.how)}</p></div>
+    <div class="blk why"><small>${esc(c.whyLabel || "Por qué con tokenización")}</small><p>${esc(c.why)}</p></div>
+    <p class="lesson"><small>Lección</small>${esc(c.lesson)}</p>
+    <p>${c.src ? `<a class="src" href="${esc(c.src)}" target="_blank" rel="noopener">Ver fuente ↗</a>` : ""}${c.srcNote ? ` <span class="src" style="border:0">· ${esc(c.srcNote)}</span>` : ""}</p>
+  </article>`).join("");
+$("#gloss").innerHTML = D.glossary.map(([t,d]) => `<div><b>${esc(t)}</b><span>${esc(d)}</span></div>`).join("");
+
+let fSector = "all", fOnlyOp = false;
+const fbtn = (k, label, n, color) => `<button aria-pressed="${k===fSector}" data-f="${k}">${color?`<i style="background:${color}"></i>`:""}${esc(label)} <span class="c">${n}</span></button>`;
+function drawFilters(){
+  $("#filters").innerHTML = fbtn("all","Todos",D.cases.length) +
+    Object.entries(D.sectors).map(([k,s]) => fbtn(k, s.name, D.cases.filter(c=>c.sector===k).length, SC[k])).join("") +
+    `<span class="sep"></span><label class="toggle"><input type="checkbox" id="onlyop" ${fOnlyOp?"checked":""}> Solo operando</label>`;
+}
+function apply(){
+  let n = 0;
+  $$("#cases .case").forEach(el => {
+    const show = (fSector==="all" || el.dataset.s===fSector) && (!fOnlyOp || el.dataset.e==="op");
+    el.hidden = !show; if (show) n++;
+  });
+  $$("#filters [data-f]").forEach(b => b.setAttribute("aria-pressed", b.dataset.f===fSector));
+  $("#count").textContent = `${n} ${n===1?"caso":"casos"}${fOnlyOp?" en operación":""}`;
+}
+function setFilter(k){ fSector = k; apply(); }
+drawFilters(); apply();
+$("#filters").addEventListener("click", e => { const b = e.target.closest("[data-f]"); if (b) setFilter(b.dataset.f); });
+$("#filters").addEventListener("change", e => { if (e.target.id==="onlyop"){ fOnlyOp = e.target.checked; apply(); } });
+
+/* Usos por sector */
+$$("[data-uses]").forEach(el => el.innerHTML = D.uses[el.dataset.uses].map(([u,t,e]) => `<div class="use"><b>${esc(u)}</b><span>${esc(t)}</span>${st(e)}</div>`).join(""));
+
+/* Quiz */
+const ans = D.quiz.map(() => null);
+$("#quiz").innerHTML = D.quiz.map((q,i) => `<div class="q" data-i="${i}"><p>${i+1}. ${esc(q)}</p><div class="yn"><button data-v="1" aria-pressed="false">Sí</button><button data-v="0" aria-pressed="false">No</button></div></div>`).join("");
+function verdict(a){
+  if (!a[0] || !a[1]) return ["Una base de datos normal probablemente baste.", "Sin varias partes con registros separados, o sin necesidad de probar origen, propiedad o uso único, blockchain suma costo sin beneficio claro.", false];
+  if (!a[2]) return ["Primero, la fuente de datos.", "La cadena no verifica que el dato sea cierto. Antes de tokenizar hace falta un medidor, inspector, almacén o auditor confiable.", false];
+  if (!a[3]) return ["Primero, la consulta legal.", "Sin un marco que reconozca el derecho del token, el registro no vale fuera del sistema.", false];
+  return ["Vale la pena un diagnóstico.", "Cumple las cuatro condiciones. Siguiente paso: definir caso, datos y red en un sprint de dos semanas.", true];
+}
+$("#quiz").addEventListener("click", e => {
+  const b = e.target.closest("button[data-v]"); if (!b) return;
+  const q = b.closest(".q"), i = +q.dataset.i;
+  ans[i] = b.dataset.v==="1";
+  $$("button", q).forEach(x => x.setAttribute("aria-pressed", x===b));
+  q.classList.toggle("yes", ans[i]); q.classList.toggle("no", !ans[i]);
+  if (ans.includes(null)) return;
+  const [t,d,go] = verdict(ans);
+  $("#verdict").innerHTML = `<h3>${esc(t)}</h3><p>${esc(d)}</p>`;
+  $("#verdict").classList.toggle("go", go);
+});
+
+/* Bolivia */
+$("#prio").innerHTML = D.bolivia.map(p => `
+  <div class="prow rv"><div class="h"><b>${esc(p.sector)}</b><span class="meter" aria-label="Prioridad ${esc(p.label)}">${[1,2,3,4].map(n=>`<i class="${n<=p.prio?"on":""}"></i>`).join("")}<span>${esc(p.label)}</span></span></div>
+  <p class="o">${esc(p.oferta)}</p><p class="w">${esc(p.why)}</p></div>`).join("");
+$("#region").innerHTML = D.region.map(r => `<div><b>${esc(r.name)}</b><span>${esc(r.txt)}</span></div>`).join("");
+
+/* Fuentes (de los casos + datos citados) */
+const extra = [
+  ["IEA: Energy and AI", "https://iea.blob.core.windows.net/assets/3179f7f8-01f6-4dd6-bffa-c9f7b73f1dc9/KeyQuestionsonEnergyandAI.pdf"],
+  ["BNamericas: centros de datos en Chile", "https://www.bnamericas.com/en/news/open-letter-chile-and-the-ai-economy-the-energy-challenge-of-data-centers"],
+  ["IEA: Renewables 2026", "https://www.iea.org/files/2e65f28e-b5f9-4f1b-86eb-942fc2946ceb/Renewables2026.pdf"],
+  ["Banco Mundial: acceso a energía", "https://www.worldbank.org/en/news/press-release/2026/06/16/accelerating-universal-energy-access"],
+  ["Xpansiv y Granular Energy", "https://www.xpansiv.com/news/xpansiv-and-granular-energy-launch-integrated-clean-energy-matching-solution"],
+  ["ASFI: Decreto Supremo 5384", "https://www.asfi.gob.bo/sites/default/files/2025-08/Decreto%20Supremo%20N%C2%B0%205384%20de%20fecha%207%20de%20mayo%20de%202025.pdf"],
+  ["Metlabs: regulación en Bolivia", "https://metlabs.io/regulacion-blockchain/bolivia/"],
+  ["AETN: Decreto Supremo 5549", "https://aetn.gob.bo/wp-content/uploads/2026/05/DS5549.pdf"],
+  ["MHE: proyecto de Ley de Electricidad", "https://www.mhe.gob.bo/2026/05/07/nueva-ley-de-electricidad-bolivia-inicia-el-camino-hacia-un-sistema-energetico-moderno-y-confiable/"],
+  ["Visión 360: exportaciones 2026", "https://www.vision360.bo/noticias/2026/12/01/79878-exportaciones-superan-los-us-11730-millones-en-los-10-primeros-meses-de-2026-impulsadas-por-la-plata-el-oro-y-el-zinc"],
+  ["Comisión Europea: EUDR", "https://trade.ec.europa.eu/access-to-markets/en/news/delay-until-december-2026-and-other-developments-implementation-eudr-regulation"],
+  ["Chambers: fintech en Perú", "https://practiceguides.chambers.com/practice-guides/fintech-2026/peru/trends-and-developments"],
+  ["Unknown Gravity: tokenización en Latinoamérica", "https://www.unknowngravity.com/en/articulos/asset-tokenization-in-latin-america"],
+  ["AVNews: piloto de la CVM", "https://www.ativovirtual.com.br/avnews/artigos/cvm-aprova-8-projetos-de-tokenizacao-de-ativos"],
+  ["SEC: valores tokenizados", "https://www.investor.gov/introduction-investing/investing-basics/investment-products/tokenized-securities"],
+  ["WaveWare Solutions", "https://www.wavewaresolutions.com/es"]
+];
+$("#refs").innerHTML = [...D.cases.filter(c=>c.src).map(c => [c.name, c.src]), ...extra]
+  .map(([n,u]) => `<li><a href="${esc(u)}" target="_blank" rel="noopener">${esc(n)}</a></li>`).join("");
+
+/* Demo: tokens que se mueven entre carriles */
+const READ = [["10–11 h",2.4],["11–12 h",3.1],["12–13 h",3.6],["13–14 h",3.2]];
+let toks = [];
+const toast = (m, cls="") => { const t = $("#toast"); t.textContent = m; t.className = "toast " + cls; };
+function render(){
+  $$(".lane").forEach(l => { $$(".tok", l).forEach(x => x.remove()); });
+  toks.forEach((t,i) => {
+    const lane = $(`.lane[data-lane="${t.at}"]`);
+    let btn = "";
+    if (t.at==="issued") btn = `<button data-a="tx" data-i="${i}">Vender al comprador →</button>`;
+    else if (t.at==="buyer") btn = `<button data-a="ret" data-i="${i}">Retirar (usar) →</button>`;
+    else if (t.at==="retired") btn = `<button data-a="ret" data-i="${i}">Intentar usar otra vez</button>`;
+    const label = t.at==="reading" ? `Lectura ${t.h}` : t.id;
+    lane.insertAdjacentHTML("beforeend", `<div class="tok ${t.at==="reading"?"reading":""} ${t.at==="retired"?"retired":""}">${label}<small>${t.mwh} MWh · ${t.at==="reading"?"medidor solar":t.h}</small>${btn}</div>`);
+  });
+  $$(".lane").forEach(l => { const n = toks.filter(t=>t.at===l.dataset.lane).length; $("[data-n]", l).textContent = n || ""; });
+}
+$("#d-load").onclick = () => { toks = READ.map(([h,mwh]) => ({h, mwh, at:"reading"})); $("#d-load").disabled = true; $("#d-issue").disabled = false; render(); toast("4 lecturas horarias llegaron del medidor. Ahora emite los tokens."); };
+$("#d-issue").onclick = () => { toks.forEach((t,i) => { t.at = "issued"; t.id = `CEV-00${i+1}`; }); $("#d-issue").disabled = true; render(); toast("Emitidos 4 tokens: uno por cada bloque de energía. Véndelos al comprador.", "ok"); };
+$(".lanes").addEventListener("click", e => {
+  const b = e.target.closest("button[data-a]"); if (!b) return;
+  const t = toks[+b.dataset.i];
+  if (b.dataset.a==="tx"){ t.at = "buyer"; toast(`${t.id} pasó al comprador. Todas las partes ven el cambio.`, "ok"); }
+  else if (t.at==="retired"){ toast(`Rechazado: ${t.id} ya fue retirado. No puede usarse dos veces.`, "err"); return; }
+  else { t.at = "retired"; toast(`${t.id} retirado: el comprador declaró ${t.mwh} MWh de energía limpia de ${t.h}.`, "ok"); }
+  render();
+});
+$("#d-reset").onclick = () => { toks = []; $("#d-load").disabled = false; $("#d-issue").disabled = true; render(); toast("Empieza con «Cargar lecturas»."); };
+render();
+
+/* Revelado al hacer scroll, barras y progreso */
+const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting){ e.target.classList.add("in-view"); io.unobserve(e.target); } }), {rootMargin:"0px 0px -12% 0px"});
+$$(".rv").forEach(el => io.observe(el));
+const navLinks = $$(".nav nav a"), secs = navLinks.map(a => $(a.getAttribute("href")));
+addEventListener("scroll", () => {
+  const h = document.documentElement;
+  $("#progress").style.width = (h.scrollTop / (h.scrollHeight - h.clientHeight) * 100) + "%";
+  let cur = -1; secs.forEach((s,i) => { if (s && s.getBoundingClientRect().top < 120) cur = i; });
+  navLinks.forEach((a,i) => a.classList.toggle("cur", i===cur));
+}, {passive:true});
+
+console.assert(verdict([true,false,true,true])[0].startsWith("Una base"), "q2 no");
+console.assert(verdict([true,true,true,false])[0].startsWith("Primero, la consulta"), "q4 no");
+console.assert(verdict([true,true,true,true])[2] === true, "todo sí");
+})();
+</script>
+</body>
+</html>

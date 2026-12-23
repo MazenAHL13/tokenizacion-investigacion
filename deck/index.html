@@ -1,0 +1,484 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tokenización de energía, centros de datos y commodities · Investigación y propuesta</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#0A0B14;--ink2:#474C5E;--ink3:#6A7084;--line:#0A0B1417;--line2:#0A0B1433;--bg2:#F4F6FB;--acc:#0000FF;--acc-soft:#EEF0FF;--warn:#fff4d6;--warn-ink:#7a5000}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:#E6E8EF;font-family:"Instrument Sans",system-ui,sans-serif;color:var(--ink);overflow:hidden}
+#stage{position:fixed;inset:0}
+#deck{width:1280px;height:720px;position:absolute;left:50%;top:50%;transform:translate(-50%,-50%) scale(var(--s,1))}
+.slide{position:absolute;inset:0;background:#fff;padding:64px 80px 72px;display:none;flex-direction:column;box-shadow:0 30px 80px -30px #0a145a40;overflow:hidden}
+.slide.on{display:flex}
+.slide footer{position:absolute;left:80px;right:80px;bottom:26px;display:flex;justify-content:space-between;font-size:14px;color:var(--ink3)}
+.kicker{font-size:15px;font-weight:500;letter-spacing:.08em;text-transform:uppercase;color:var(--acc);margin:0 0 14px}
+h1,h2,h3{font-weight:500;letter-spacing:-.035em;margin:0;line-height:1.08}
+h1{font-size:68px}
+h2{font-size:44px;margin-bottom:28px;max-width:28ch}
+h3{font-size:22px;letter-spacing:-.015em;line-height:1.25;margin-bottom:8px}
+p,li{font-size:22px;line-height:1.45;color:var(--ink2);margin:0}
+ul.b{margin:0;padding:0;list-style:none;display:grid;gap:14px}
+ul.b li{padding-left:28px;position:relative}
+ul.b li::before{content:"";position:absolute;left:0;top:.62em;width:12px;height:2px;background:var(--acc)}
+strong{color:var(--ink);font-weight:600}
+a{color:var(--acc)}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:56px;flex:1;min-height:0}
+.cols-3{display:grid;grid-template-columns:repeat(3,1fr);gap:36px}
+.box{background:var(--bg2);border-radius:18px;padding:24px 26px}
+.box p,.box li{font-size:19px}
+.note{font-size:16px;color:var(--ink3);margin-top:auto;padding-top:16px}
+.note a{color:var(--ink3)}
+.callout{background:var(--acc-soft);border-left:4px solid var(--acc);padding:18px 22px;border-radius:0 14px 14px 0}
+.callout p{color:var(--ink);font-size:20px}
+table{width:100%;border-collapse:collapse;font-size:17px}
+th{text-align:left;font-weight:500;color:var(--ink3);font-size:14px;letter-spacing:.03em;text-transform:uppercase;padding:0 14px 10px 0;border-bottom:1px solid var(--line2)}
+td{padding:11px 14px 11px 0;border-bottom:1px solid var(--line);vertical-align:top;color:var(--ink2);line-height:1.35}
+td:first-child{color:var(--ink);font-weight:500}
+.tag{display:inline-block;font-size:13px;font-weight:500;padding:3px 10px;border-radius:999px;white-space:nowrap}
+.op{background:var(--acc);color:#fff}.pi{background:var(--acc-soft);color:var(--acc)}.id{box-shadow:inset 0 0 0 1px var(--line2);color:var(--ink2)}
+.hi{background:#0A0B14;color:#fff}.me{background:var(--bg2);color:var(--ink)}
+.big{font-size:64px;font-weight:500;letter-spacing:-.04em;color:var(--ink);line-height:1}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;margin-bottom:36px}
+.step{border-top:3px solid var(--acc);padding-top:16px}
+.step .n{font-size:15px;color:var(--acc);font-weight:600;margin-bottom:8px}
+.step p{font-size:19px}
+.arch{display:grid;gap:8px}
+.arch div{display:grid;grid-template-columns:150px 1fr;gap:16px;align-items:center;background:var(--bg2);border-radius:12px;padding:12px 18px;font-size:18px;color:var(--ink2)}
+.arch div b{color:var(--ink);font-weight:500}
+.arch div.chain{background:var(--acc-soft)}
+/* Portada y cierre */
+.title-slide{justify-content:flex-end;padding-bottom:96px}
+.title-slide h1{font-size:80px;max-width:16ch}
+.title-slide .sub{font-size:26px;margin-top:24px;max-width:40ch}
+.rule{position:absolute;top:64px;left:80px;right:80px;height:3px;background:var(--acc)}
+.meta{position:absolute;top:92px;left:80px;font-size:16px;color:var(--ink3)}
+.sources li{font-size:14px;line-height:1.4;break-inside:avoid;margin-bottom:6px}
+.sources{columns:2;column-gap:48px;padding-left:18px;margin:0}
+.sources a{color:var(--ink2);text-decoration:none}
+.sources a:hover{color:var(--acc)}
+/* Controles */
+#nav{position:fixed;right:18px;bottom:14px;display:flex;gap:6px;align-items:center;font:500 14px "Instrument Sans",sans-serif;color:var(--ink3);z-index:5}
+#nav button{border:0;background:#fff;border-radius:999px;width:36px;height:36px;cursor:pointer;font-size:16px;color:var(--ink);box-shadow:0 1px 3px #0002}
+#nav button:focus-visible{outline:2px solid var(--acc)}
+#bar{position:fixed;left:0;top:0;height:3px;background:var(--acc);transition:width .3s cubic-bezier(.23,1,.32,1);z-index:5}
+@media print{
+  @page{size:1280px 720px;margin:0}
+  html,body{overflow:visible;background:#fff}
+  #stage{position:static;display:block}
+  #deck{transform:none;position:static;width:auto;height:auto}
+  .slide{display:flex!important;position:relative;width:1280px;height:720px;break-after:page;box-shadow:none}
+  #nav,#bar{display:none}
+}
+</style>
+</head>
+<body>
+<div id="bar"></div>
+<div id="stage"><div id="deck">
+
+<!-- 1 -->
+<section class="slide title-slide" data-title="Portada">
+  <div class="rule"></div>
+  <div class="meta">Investigación aplicada · Fecha de corte: 23 de diciembre de 2026</div>
+  <p class="kicker">Investigación y propuesta de servicio</p>
+  <h1>Tokenización de energía, centros de datos y commodities</h1>
+  <p class="sub">Qué existe hoy, qué permite la regulación en Bolivia y la región, y cómo podría ofrecerlo WaveWare Solutions.</p>
+</section>
+
+<!-- 2 -->
+<section class="slide">
+  <p class="kicker">Objetivo y método</p>
+  <h2>Tres preguntas guiaron la investigación</h2>
+  <div class="cols">
+    <ul class="b">
+      <li><strong>¿Dónde sirve realmente la tokenización</strong> en energía, centros de datos y materias primas?</li>
+      <li><strong>¿Qué permite el marco legal</strong> en Bolivia y en los países donde opera WaveWare?</li>
+      <li><strong>¿Qué servicio concreto</strong> puede ofrecer un estudio de software sin licencia financiera?</li>
+    </ul>
+    <div>
+      <p style="margin-bottom:18px">Revisamos casos publicados, normativa y datos sectoriales. Cada afirmación lleva una etiqueta de evidencia:</p>
+      <table>
+        <tr><td><span class="tag op">Operando</span></td><td>Hay un sistema en funcionamiento según fuentes publicadas (a menudo la propia empresa).</td></tr>
+        <tr><td><span class="tag pi">Piloto</span></td><td>En pruebas, en desarrollo o anunciado.</td></tr>
+        <tr><td><span class="tag id">Idea</span></td><td>Propuesta nuestra, sin validar con clientes.</td></tr>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- 3 -->
+<section class="slide">
+  <p class="kicker">Hallazgos principales</p>
+  <h2>Lo que encontramos, en cinco puntos</h2>
+  <ul class="b" style="max-width:1000px">
+    <li>La tokenización sirve donde varias partes necesitan <strong>registrar, comprobar y repartir derechos o dinero</strong>. No genera energía ni construye redes.</li>
+    <li>Ya hay usos reales en <strong>energía</strong> (Argentina), <strong>fondos</strong> (Brasil) y <strong>materias primas</strong> (sobre todo oro).</li>
+    <li>Bolivia tiene un marco que reconoce los activos tokenizados (<strong>DS 5384</strong>), con supervisión de ASFI.</li>
+    <li>Posición recomendada para WaveWare: <strong>proveedor de tecnología</strong> para empresas y entidades autorizadas. No emisor, custodio ni intermediario.</li>
+    <li>Primera oferta recomendada: <strong>trazabilidad y certificados</strong>. Tiene menos carga regulatoria que vender inversiones. <span style="color:var(--ink3)">(Juicio nuestro; requiere confirmación legal.)</span></li>
+  </ul>
+</section>
+
+<!-- 4 -->
+<section class="slide">
+  <p class="kicker">Fundamentos</p>
+  <h2>Tokenizar es representar un derecho como una ficha digital</h2>
+  <div class="steps">
+    <div class="step"><div class="n">01</div><p>Existe un <strong>activo o contrato real</strong>: un MWh, una cuota de fondo, un lote, un cobro futuro.</p></div>
+    <div class="step"><div class="n">02</div><p>Un <strong>emisor crea el token</strong> y define qué derecho da.</p></div>
+    <div class="step"><div class="n">03</div><p>El token se <strong>entrega o transfiere</strong>, y queda el registro.</p></div>
+    <div class="step"><div class="n">04</div><p>Al cumplirse el derecho, se <strong>canjea o se destruye</strong>.</p></div>
+  </div>
+  <div class="cols" style="gap:36px">
+    <div class="box"><h3>Representado (registro espejo)</h3><p>Refleja un registro oficial y no circula libremente. Ej.: fondo RZK Energia en XRP Ledger.</p></div>
+    <div class="box"><h3>Distribuido / transferible</h3><p>Se transfiere entre billeteras autorizadas. Ej.: materias primas tokenizadas.</p></div>
+  </div>
+</section>
+
+<!-- 5 -->
+<section class="slide">
+  <p class="kicker">Fundamentos</p>
+  <h2>Cada ventaja depende de una condición</h2>
+  <div class="cols" style="grid-template-columns:1.25fr 1fr">
+    <table>
+      <tr><th>Ventaja</th><th>Condición</th></tr>
+      <tr><td>Trazabilidad</td><td>El dato inicial debe ser verdadero</td></tr>
+      <tr><td>Fraccionamiento</td><td>La ley debe reconocer las fracciones</td></tr>
+      <tr><td>Rapidez</td><td>El pago y lo legal pueden tardar más</td></tr>
+      <tr><td>Menos conciliación</td><td>Las partes deben usar el mismo registro</td></tr>
+      <tr><td>Automatización</td><td>Las reglas deben estar bien programadas</td></tr>
+    </table>
+    <div style="display:flex;flex-direction:column;justify-content:center">
+      <div class="callout"><p><strong>Límite central:</strong> la blockchain no comprueba que el dato de entrada sea cierto. Se necesitan medidores, inspectores, almacenes o auditores confiables.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 6 -->
+<section class="slide">
+  <p class="kicker">Criterio de decisión</p>
+  <h2>Prueba de utilidad: cuatro preguntas antes de proponer blockchain</h2>
+  <div class="cols" style="grid-template-columns:1.3fr 1fr">
+    <ol class="b" style="list-style:none;padding:0;margin:0;display:grid;gap:18px;counter-reset:q">
+      <li style="position:relative;padding-left:44px"><span style="position:absolute;left:0;color:var(--acc);font-weight:600">1</span>¿Hay <strong>varias partes</strong> que hoy llevan registros separados?</li>
+      <li style="position:relative;padding-left:44px"><span style="position:absolute;left:0;color:var(--acc);font-weight:600">2</span>¿Importa probar <strong>origen, propiedad o uso único</strong>?</li>
+      <li style="position:relative;padding-left:44px"><span style="position:absolute;left:0;color:var(--acc);font-weight:600">3</span>¿Hay una <strong>fuente de datos confiable</strong>?</li>
+      <li style="position:relative;padding-left:44px"><span style="position:absolute;left:0;color:var(--acc);font-weight:600">4</span>¿Existe <strong>marco legal</strong> para el derecho que representa el token?</li>
+    </ol>
+    <div style="display:flex;flex-direction:column;justify-content:center">
+      <div class="box"><p style="font-size:21px">Si la respuesta a la 1 o la 2 es <strong>"no"</strong>, una base de datos normal probablemente baste.</p></div>
+      <p style="margin-top:20px;font-size:19px">Proponemos usar esta prueba como el rasgo diferencial de la oferta: <strong>honestidad</strong> sobre cuándo no hace falta.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 7 -->
+<section class="slide">
+  <p class="kicker">Casos analizados</p>
+  <h2>Qué ya funciona y qué enseña</h2>
+  <table>
+    <tr><th style="width:24%">Caso</th><th>Qué hace</th><th style="width:10%">Estado</th><th style="width:26%">Lección</th></tr>
+    <tr><td>Enertoken<br><span style="font-weight:400;color:var(--ink3);font-size:14px">YPF Luz y Justoken · Argentina</span></td><td>Grandes usuarios simulan, firman y siguen su energía. 1 token JMWH = 1 MWh; se quema al consumirse.</td><td><span class="tag op">Operando</span></td><td>El cliente no necesita entender blockchain</td></tr>
+    <tr><td>CSD BR y BTG Pactual<br><span style="font-weight:400;color:var(--ink3);font-size:14px">Brasil</span></td><td>Copia en XRPL registros de fondos con tokens MPT; su base de datos sigue siendo la oficial.</td><td><span class="tag op">Operando</span></td><td>Empezar como registro espejo reduce riesgo</td></tr>
+    <tr><td>Zuvia<br><span style="font-weight:400;color:var(--ink3);font-size:14px">Brasil</span></td><td>Financiamiento colectivo con tokens y reventa en infraestructura de B3; desde R$ 25.</td><td><span class="tag op">Operando</span></td><td>Advierte riesgo de pérdida total y baja liquidez</td></tr>
+    <tr><td>RZK Energia FIP</td><td>Cuotas de un fondo reflejadas en XRPL por CRX; no transferibles.</td><td><span class="tag op">Operando</span></td><td>Tokenizar no crea liquidez</td></tr>
+    <tr><td>Enerdex</td><td>Coordinación y liquidación de mercados de energía sobre XRPL.</td><td><span class="tag pi">Piloto</span></td><td>Su propio documento aclara que la red no verifica medidores</td></tr>
+  </table>
+  <p class="note">Verificación: los análisis de billeteras de la fuente de origen (video) no se comprobaron en la cadena, y los logos de "socios" de Enerdex no prueban alianzas. No confirmamos que Zuvia use XRPL.</p>
+</section>
+
+<!-- 8 -->
+<section class="slide">
+  <p class="kicker">Aplicaciones · 1 de 3</p>
+  <h2>Centros de datos</h2>
+  <div class="cols" style="grid-template-columns:1fr 2.1fr;gap:44px">
+    <div>
+      <div class="big">485 → 950</div>
+      <p style="margin-top:10px;font-size:18px">TWh de consumo eléctrico de centros de datos, 2025 → 2030 (proyección IEA).</p>
+      <div class="big" style="margin-top:28px;font-size:52px">552 → 1.381</div>
+      <p style="margin-top:10px;font-size:18px">MW de demanda en Chile, 2026 → 2030 (coordinador eléctrico).</p>
+    </div>
+    <div>
+      <table>
+        <tr><th>Uso</th><th>Qué representa el token</th><th>Estado</th></tr>
+        <tr><td>Certificado de energía limpia por hora</td><td>Bloque de energía con hora y lugar, de un solo uso</td><td><span class="tag pi">Piloto</span></td></tr>
+        <tr><td>Financiamiento de GPU y ampliaciones</td><td>Participación en deuda respaldada por equipos y contratos</td><td><span class="tag pi">Piloto</span></td></tr>
+        <tr><td>Capacidad prepagada</td><td>Derecho a usar racks u horas de cómputo en una fecha</td><td><span class="tag id">Idea</span></td></tr>
+        <tr><td>Flexibilidad de consumo</td><td>Comprobante de consumo desplazado a horas con excedente</td><td><span class="tag id">Idea</span></td></tr>
+      </table>
+      <p style="font-size:16px;margin-top:16px"><strong>Referencia:</strong> CoreWeave obtuvo un préstamo de USD 8.500 M respaldado por GPU y contratos. No es tokenización, pero muestra que el cómputo ya sirve como garantía. <strong>Riesgos:</strong> depreciación del hardware, impago, datos de uso difíciles de verificar.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 9 -->
+<section class="slide">
+  <p class="kicker">Aplicaciones · 2 de 3</p>
+  <h2>Infraestructura energética</h2>
+  <div class="cols" style="grid-template-columns:2.1fr 1fr;gap:44px">
+    <table>
+      <tr><th>Uso</th><th>Token</th><th>Estado</th></tr>
+      <tr><td>Contratos de energía trazables</td><td>1 MWh contratado</td><td><span class="tag op">Operando</span> <span style="font-size:13px">Argentina</span></td></tr>
+      <tr><td>Deuda para solar y baterías</td><td>Participación en un préstamo (ej. GetSolar, Singapur)</td><td><span class="tag op">Operando</span> <span style="font-size:13px">otros mercados</span></td></tr>
+      <tr><td>Certificados de origen renovable</td><td>Certificado único que se retira</td><td><span class="tag pi">Piloto</span></td></tr>
+      <tr><td>Excedentes de generación distribuida</td><td>Registro de kWh inyectados</td><td><span class="tag id">Idea</span></td></tr>
+      <tr><td>Activos de transmisión</td><td>Derecho sobre ingresos (Maharashtra, India, en estudio)</td><td><span class="tag pi">Piloto</span></td></tr>
+    </table>
+    <div class="box">
+      <h3>El límite del problema</h3>
+      <ul class="b" style="gap:12px">
+        <li>~3.000 GW de renovables esperan conexión</li>
+        <li>~200 TWh solar y eólica recortados en 2025</li>
+        <li>655 M de personas sin electricidad</li>
+      </ul>
+      <p style="margin-top:14px">La tokenización ayuda poco aquí: <strong>faltan redes</strong>.</p>
+    </div>
+  </div>
+  <p class="note">El GHG Protocol propuso exigir coincidencia horaria en energía limpia; es una propuesta con oposición empresarial. Energy Web y Granular Energy/Xpansiv ya trabajan en certificados horarios (no todos con blockchain).</p>
+</section>
+
+<!-- 10 -->
+<section class="slide">
+  <p class="kicker">Aplicaciones · 3 de 3</p>
+  <h2>Commodities: el mercado tokenizado es casi todo oro</h2>
+  <div class="cols" style="grid-template-columns:1fr 2.1fr;gap:44px">
+    <div>
+      <div class="big">~USD 5.000 M</div>
+      <p style="margin-top:10px;font-size:18px">en materias primas tokenizadas, en su gran mayoría oro. Metales industriales y agro tienen mucho menos desarrollo.</p>
+      <div class="box" style="margin-top:28px"><p><strong>Riesgos:</strong> existencia y calidad física, doble pignoración, custodia, canje difícil en agro y lavado de dinero (crítico en oro).</p></div>
+    </div>
+    <table>
+      <tr><th>Uso</th><th>Cliente</th><th>Estado</th></tr>
+      <tr><td>Trazabilidad de lote (mina o campo a puerto)</td><td>Exportadores, cooperativas</td><td><span class="tag id">Idea</span></td></tr>
+      <tr><td>Certificado de depósito digital</td><td>Almacenes, bancos, traders</td><td><span class="tag pi">Piloto</span> <span style="font-size:13px">China; fuente por verificar</span></td></tr>
+      <tr><td>Grano como medio de pago (Agrotoken)</td><td>Agroindustria, proveedores de insumos</td><td><span class="tag op">Operando</span> <span style="font-size:13px">fuente secundaria</span></td></tr>
+      <tr><td>Oro y metales en bóveda</td><td>Entidades financieras</td><td><span class="tag op">Operando</span></td></tr>
+    </table>
+  </div>
+</section>
+
+<!-- 11 -->
+<section class="slide">
+  <p class="kicker">Bolivia · Marco regulatorio</p>
+  <h2>Hay marco, pero exige licencia financiera</h2>
+  <div class="cols" style="grid-template-columns:1.5fr 1fr">
+    <table>
+      <tr><th style="width:24%">Norma</th><th>Qué establece</th></tr>
+      <tr><td>BCB 082/2024</td><td>Levanta la prohibición de operar con activos virtuales.</td></tr>
+      <tr><td>DS 5384 (may. 2025)</td><td>Define "activo tokenizado" y crea las Empresas de Tecnología Financiera (ETF), que deben constituirse como entidades financieras con licencia de ASFI.</td></tr>
+      <tr><td>ASFI 373/2026</td><td>Reforma el reglamento publicado en 2025. Hay un entorno controlado de pruebas.</td></tr>
+      <tr><td>UIF</td><td>Los proveedores de servicios de activos virtuales son sujetos obligados.</td></tr>
+      <tr><td>Ley 1834</td><td>Si el token es un valor, aplica el Mercado de Valores.</td></tr>
+    </table>
+    <div style="display:flex;flex-direction:column;justify-content:center">
+      <div class="callout"><p><strong>Pregunta legal abierta:</strong> el decreto no aclara si un proveedor de software que solo sirve a entidades autorizadas necesita licencia. Es la primera consulta a un abogado.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 12 -->
+<section class="slide">
+  <p class="kicker">Bolivia · Oportunidades</p>
+  <h2>La agroindustria tiene la necesidad más inmediata</h2>
+  <table>
+    <tr><th style="width:26%">Sector</th><th style="width:32%">Oferta</th><th style="width:11%">Prioridad</th><th>Por qué</th></tr>
+    <tr><td>Agroindustria (soya, carne, café, cacao, madera)</td><td>Trazabilidad de origen y evidencias para EUDR</td><td><span class="tag hi">Alta</span></td><td>El reglamento europeo contra la deforestación aplica desde el 30-12-2026. No exige blockchain: el valor está en los datos</td></tr>
+    <tr><td>Minería (estaño, zinc, plata)</td><td>Trazabilidad de lote y certificados</td><td><span class="tag hi">Media-alta</span></td><td>Exportación grande: USD 11.733 M entre enero y octubre de 2026</td></tr>
+    <tr><td>Energía</td><td>Registro de generación distribuida y certificados de origen</td><td><span class="tag me">Media</span></td><td>DS 5549 (2026) incorpora generación de 1 a 6 MW; mercado por confirmar</td></tr>
+    <tr><td>Entidades financieras y ETF</td><td>Plataforma de emisión y registro</td><td><span class="tag me">Media</span></td><td>Requiere cliente con licencia</td></tr>
+    <tr><td>Centros de datos</td><td>Certificados de energía y contratos de capacidad</td><td><span class="tag id">Baja</span></td><td>Ofrecer primero en mercados con más centros</td></tr>
+  </table>
+  <p class="note">Prioridades: valoración nuestra, sin entrevistas con clientes todavía. Proyecto de Ley de Electricidad (mayo 2026): verificar su estado.</p>
+</section>
+
+<!-- 13 -->
+<section class="slide">
+  <p class="kicker">Región</p>
+  <h2>Otros mercados: aprender en Brasil y Argentina, vender en la región andina</h2>
+  <table>
+    <tr><th style="width:18%">País</th><th>Situación</th><th style="width:30%">Enfoque</th></tr>
+    <tr><td>Perú</td><td>Sin régimen propio; financiamiento participativo regulado; la SMV evalúa un sandbox</td><td>Trazabilidad minera y agro</td></tr>
+    <tr><td>Paraguay</td><td>Ley 7572/2025 admite valores en registros distribuidos; faltan reglas</td><td>Energía, agro, centros de datos</td></tr>
+    <tr><td>Brasil</td><td>Mercado más activo; la CVM realiza un piloto hasta 2027</td><td>Aprender y aliarse</td></tr>
+    <tr><td>Argentina</td><td>Referencia en energía (Enertoken) y grano (Agrotoken)</td><td>Aprender y aliarse</td></tr>
+    <tr><td>Estados Unidos</td><td>Un valor tokenizado sigue siendo un valor (SEC)</td><td>Tecnología B2B con asesoría legal</td></tr>
+    <tr><td>Chile</td><td>Fuerte crecimiento de centros de datos</td><td>Certificados de energía; falta revisar regulación</td></tr>
+  </table>
+</section>
+
+<!-- 14 -->
+<section class="slide">
+  <p class="kicker">Propuesta · Posicionamiento</p>
+  <h2>WaveWare como proveedor de tecnología, no como entidad financiera</h2>
+  <div class="cols">
+    <div class="box" style="background:var(--acc-soft)">
+      <h3>Hace</h3>
+      <ul class="b" style="gap:10px">
+        <li>Diseño del caso de uso</li>
+        <li>Software e integración con medidores y ERP</li>
+        <li>Contratos o configuración de tokens</li>
+        <li>Paneles, seguridad y QA</li>
+      </ul>
+    </div>
+    <div class="box">
+      <h3>No hace (sin licencia y asesoría)</h3>
+      <ul class="b" style="gap:10px">
+        <li>Emitir valores</li>
+        <li>Custodiar fondos o claves de terceros</li>
+        <li>Intermediar</li>
+        <li>Prometer rendimientos</li>
+      </ul>
+    </div>
+  </div>
+  <p class="note">Contexto: WaveWare ofrece "blockchain y tokenización" entre sus nueve servicios, pero no publica un caso de tokenización. La oferta no debe insinuar experiencia que no se pueda demostrar.</p>
+</section>
+
+<!-- 15 -->
+<section class="slide">
+  <p class="kicker">Propuesta · Servicio <span class="tag id" style="margin-left:8px;text-transform:none;letter-spacing:0">Idea</span></p>
+  <h2>Cuatro paquetes, de menor a mayor compromiso</h2>
+  <table>
+    <tr><th style="width:18%">Paquete</th><th>Entregable</th><th style="width:22%">Duración propuesta</th></tr>
+    <tr><td>1. Diagnóstico</td><td>Caso de uso, prueba de utilidad, mapa legal y de datos; decisión de seguir o no</td><td>1 sprint (2 semanas)</td></tr>
+    <tr><td>2. Prototipo</td><td>Demo en red de pruebas con datos simulados</td><td>2 a 3 sprints</td></tr>
+    <tr><td>3. Plataforma</td><td>Producción para un cliente autorizado: portal, integraciones, KYC de terceros, auditoría</td><td>Según alcance</td></tr>
+    <tr><td>4. Operación</td><td>Monitoreo, soporte y mejoras</td><td>Mensual</td></tr>
+  </table>
+  <div class="callout" style="margin-top:28px"><p><strong>Demo recomendada:</strong> certificado de energía verde por hora. Se cargan lecturas simuladas, se emite un token por bloque de energía, un comprador lo retira y el sistema impide usarlo dos veces.</p></div>
+  <p class="note">Duraciones a validar por el equipo. Sin precios hasta definirlos.</p>
+</section>
+
+<!-- 16 -->
+<section class="slide">
+  <p class="kicker">Propuesta · Solución técnica</p>
+  <h2>Arquitectura de referencia y elección de red</h2>
+  <div class="cols" style="grid-template-columns:1fr 1.15fr;gap:48px">
+    <div class="arch">
+      <div><b>1 · Fuentes</b>Medidores, ERP, almacenes, certificadoras, documentos</div>
+      <div><b>2 · Verificación</b>Validación, firmas y conciliación de datos</div>
+      <div><b>3 · Aplicación</b>Reglas de negocio, permisos, base de datos</div>
+      <div class="chain"><b>4 · Registro</b>Tokens y huellas en blockchain; datos sensibles fuera de la cadena</div>
+      <div><b>5 · Interfaz</b>Portal web, API, reportes</div>
+    </div>
+    <div>
+      <table>
+        <tr><th>Red</th><th>Fuerte en</th><th>A vigilar</th></tr>
+        <tr><td>XRP Ledger</td><td>Tokens nativos (MPT), comisiones bajas, confirmación en segundos</td><td>Menos flexible para lógica propia</td></tr>
+        <tr><td>Compatibles con Ethereum</td><td>Contratos programables, amplio ecosistema</td><td>Auditoría de contratos, costos variables</td></tr>
+        <tr><td>Permisionada</td><td>Privacidad y control</td><td>Aporta menos confianza externa</td></tr>
+      </table>
+      <p style="margin-top:16px;font-size:18px"><strong>No casarse con una red:</strong> elegirla en el diagnóstico.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 17 -->
+<section class="slide">
+  <p class="kicker">Limitaciones</p>
+  <h2>Pendientes antes de llevar la oferta al mercado</h2>
+  <div class="cols">
+    <ul class="b" style="gap:12px">
+      <li>Consulta legal sobre el papel de WaveWare en Bolivia y Perú</li>
+      <li>Estado actual del proyecto de Ley de Electricidad</li>
+      <li>Confirmar la experiencia real de WaveWare en blockchain</li>
+      <li>Entrevistar a 3 a 5 posibles clientes (agro, minería, energía)</li>
+    </ul>
+    <ul class="b" style="gap:12px">
+      <li>Fuente primaria para Agrotoken y la plataforma china de certificados de depósito, o retirarlos</li>
+      <li>Revisar cifras y enlaces el día de publicación</li>
+      <li>Aprobación interna para usar marca y logos de clientes</li>
+    </ul>
+  </div>
+</section>
+
+<!-- 18 -->
+<section class="slide title-slide">
+  <div class="rule"></div>
+  <p class="kicker">Conclusión</p>
+  <h1 style="font-size:60px;max-width:22ch">Empezar por trazabilidad y certificados, como proveedor de tecnología</h1>
+  <p class="sub" style="max-width:56ch">Es donde hay necesidad inmediata (EUDR, exportación minera), menor carga regulatoria y casos que ya funcionan. El siguiente paso es la consulta legal y entrevistas con 3 a 5 clientes.</p>
+</section>
+
+<!-- 19 -->
+<section class="slide">
+  <p class="kicker">Referencias</p>
+  <h2 style="margin-bottom:20px">Fuentes</h2>
+  <ol class="sources">
+    <li><a href="https://www.justoken.com/press-releases/ypf-luz-and-justoken-announce-one-of-the-worlds-largest-tokenized-energy-asset-projects-on-the-xrp-ledger" target="_blank" rel="noopener">Justoken: Enertoken con YPF Luz</a></li>
+    <li><a href="https://www.coindesk.com/tech/2026/09/30/xrp-ledger-starts-carrying-fund-records-from-brazil-operator-overseeing-usd4-trillion" target="_blank" rel="noopener">CoinDesk: CSD BR en XRP Ledger</a></li>
+    <li><a href="https://app.zuvia.com.br/material_didatico_v2.pdf" target="_blank" rel="noopener">Zuvia: material didáctico</a></li>
+    <li><a href="https://app.rwa.xyz/assets/BR0DP3CTF002" target="_blank" rel="noopener">rwa.xyz: RZK Energia FIP</a></li>
+    <li><a href="https://enerdex.org/whitepaper" target="_blank" rel="noopener">Enerdex: whitepaper</a></li>
+    <li><a href="https://cenarioenergia.com.br/2025/03/11/pontal-energy-acelera-expansao-da-thopen-e-investe-r-23-bilhoes-em-energia-renovavel/" target="_blank" rel="noopener">Cenário Energia: Thopen y Pontal Energy</a></li>
+    <li><a href="https://iea.blob.core.windows.net/assets/3179f7f8-01f6-4dd6-bffa-c9f7b73f1dc9/KeyQuestionsonEnergyandAI.pdf" target="_blank" rel="noopener">IEA: Key Questions on Energy and AI</a></li>
+    <li><a href="https://www.bnamericas.com/en/news/open-letter-chile-and-the-ai-economy-the-energy-challenge-of-data-centers" target="_blank" rel="noopener">BNamericas: centros de datos en Chile</a></li>
+    <li><a href="https://blockmaze.bloq.ink/blog/tokenized-gpu-compute-financing" target="_blank" rel="noopener">Blockmaze: financiamiento de GPU</a></li>
+    <li><a href="https://alexablockchain.com/falcon-finance-turns-the-wait-for-ai-gpus-into-a-tradable-investment/" target="_blank" rel="noopener">Alexa Blockchain: Falcon Finance</a></li>
+    <li><a href="https://investax.io/blog/q3-2026-real-world-asset-tokenization-market-report" target="_blank" rel="noopener">InvestaX: informe RWA Q3 2026</a></li>
+    <li><a href="https://www.coindesk.com/markets/2026/09/11/india-s-richest-state-is-exploring-tokenizing-its-own-assets-to-fund-new-infrastructure" target="_blank" rel="noopener">CoinDesk: Maharashtra y transmisión</a></li>
+    <li><a href="https://medium.com/energy-web-insights/energy-web-shares-open-source-tech-toolkit-for-simplifying-24-7-clean-energy-procurement-41ac2e8225eb" target="_blank" rel="noopener">Energy Web: energía limpia 24/7</a></li>
+    <li><a href="https://www.xpansiv.com/news/xpansiv-and-granular-energy-launch-integrated-clean-energy-matching-solution" target="_blank" rel="noopener">Xpansiv y Granular Energy</a></li>
+    <li><a href="https://trellis.net/article/whats-next-for-ghg-protocols-electricity-rule-revision/" target="_blank" rel="noopener">Trellis: revisión del GHG Protocol</a></li>
+    <li><a href="https://www.greenpowerhub.com/news/the-hourly-matching-debate-what-66-companies-are-pushing-back-on" target="_blank" rel="noopener">Green Power Hub: debate horario</a></li>
+    <li><a href="https://www.iea.org/files/2e65f28e-b5f9-4f1b-86eb-942fc2946ceb/Renewables2026.pdf" target="_blank" rel="noopener">IEA: Renewables 2026</a></li>
+    <li><a href="https://www.worldbank.org/en/news/press-release/2026/06/16/accelerating-universal-energy-access" target="_blank" rel="noopener">Banco Mundial: acceso a energía</a></li>
+    <li><a href="https://onino.io/blog/how-to-tokenize-precious-metals-and-commodities" target="_blank" rel="noopener">Onino: tokenización de commodities</a></li>
+    <li><a href="https://a-bots.com/blog/commodity-tokenization-platform-development" target="_blank" rel="noopener">A-Bots: Agrotoken (secundaria)</a></li>
+    <li><a href="https://www.asfi.gob.bo/sites/default/files/2025-08/Decreto%20Supremo%20N%C2%B0%205384%20de%20fecha%207%20de%20mayo%20de%202025.pdf" target="_blank" rel="noopener">ASFI: Decreto Supremo 5384</a></li>
+    <li><a href="https://metlabs.io/regulacion-blockchain/bolivia/" target="_blank" rel="noopener">Metlabs: regulación en Bolivia</a></li>
+    <li><a href="https://aetn.gob.bo/wp-content/uploads/2026/05/DS5549.pdf" target="_blank" rel="noopener">AETN: Decreto Supremo 5549</a></li>
+    <li><a href="https://www.mhe.gob.bo/2026/05/07/nueva-ley-de-electricidad-bolivia-inicia-el-camino-hacia-un-sistema-energetico-moderno-y-confiable/" target="_blank" rel="noopener">MHE: proyecto de Ley de Electricidad</a></li>
+    <li><a href="https://www.vision360.bo/noticias/2026/12/01/79878-exportaciones-superan-los-us-11730-millones-en-los-10-primeros-meses-de-2026-impulsadas-por-la-plata-el-oro-y-el-zinc" target="_blank" rel="noopener">Visión 360: exportaciones 2026</a></li>
+    <li><a href="https://trade.ec.europa.eu/access-to-markets/en/news/delay-until-december-2026-and-other-developments-implementation-eudr-regulation" target="_blank" rel="noopener">Comisión Europea: EUDR</a></li>
+    <li><a href="https://practiceguides.chambers.com/practice-guides/fintech-2026/peru/trends-and-developments" target="_blank" rel="noopener">Chambers: fintech en Perú</a></li>
+    <li><a href="https://www.unknowngravity.com/en/articulos/asset-tokenization-in-latin-america" target="_blank" rel="noopener">Unknown Gravity: tokenización en Latinoamérica</a></li>
+    <li><a href="https://www.ativovirtual.com.br/avnews/artigos/cvm-aprova-8-projetos-de-tokenizacao-de-ativos" target="_blank" rel="noopener">AVNews: piloto de la CVM</a></li>
+    <li><a href="https://www.investor.gov/introduction-investing/investing-basics/investment-products/tokenized-securities" target="_blank" rel="noopener">SEC: valores tokenizados</a></li>
+    <li><a href="https://www.wavewaresolutions.com/es" target="_blank" rel="noopener">WaveWare Solutions</a></li>
+  </ol>
+</section>
+
+</div></div>
+
+<nav id="nav" aria-label="Navegación de diapositivas">
+  <button id="prev" aria-label="Anterior">←</button>
+  <span id="count" aria-live="polite"></span>
+  <button id="next" aria-label="Siguiente">→</button>
+</nav>
+
+<script>
+(function(){
+  const slides = [...document.querySelectorAll(".slide")], deck = document.getElementById("deck");
+  const N = slides.length;
+  // Pie de página con número en cada diapositiva (salvo portada)
+  slides.forEach((s,i) => { if (i) s.insertAdjacentHTML("beforeend", `<footer><span>Tokenización · Investigación y propuesta</span><span>${i+1} / ${N}</span></footer>`); });
+  let cur = 0;
+  function go(i){
+    cur = Math.max(0, Math.min(N-1, i));
+    slides.forEach((s,k) => s.classList.toggle("on", k===cur));
+    document.getElementById("count").textContent = `${cur+1} / ${N}`;
+    document.getElementById("bar").style.width = `${(cur+1)/N*100}%`;
+    history.replaceState(null, "", "#" + (cur+1));
+  }
+  function fit(){ deck.style.setProperty("--s", Math.min(innerWidth/1280, innerHeight/720) * .96); }
+  addEventListener("resize", fit); fit();
+  addEventListener("keydown", e => {
+    if (["ArrowRight","PageDown"," "].includes(e.key)) { e.preventDefault(); go(cur+1); }
+    else if (["ArrowLeft","PageUp"].includes(e.key)) { e.preventDefault(); go(cur-1); }
+    else if (e.key==="Home") go(0); else if (e.key==="End") go(N-1);
+  });
+  document.getElementById("prev").onclick = () => go(cur-1);
+  document.getElementById("next").onclick = () => go(cur+1);
+  // Deslizar en móvil
+  let x0 = null;
+  addEventListener("touchstart", e => x0 = e.touches[0].clientX, {passive:true});
+  addEventListener("touchend", e => { if (x0===null) return; const dx = e.changedTouches[0].clientX - x0; if (Math.abs(dx) > 50) go(cur + (dx<0?1:-1)); x0 = null; });
+  go((parseInt(location.hash.slice(1)) || 1) - 1);
+})();
+</script>
+</body>
+</html>

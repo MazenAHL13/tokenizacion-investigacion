@@ -1,0 +1,519 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tokenización para energía y materias primas · WaveWare Solutions</title>
+<meta name="description" content="Convertimos contratos, lotes y certificados en registros que varias partes pueden comprobar.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<script>document.documentElement.classList.add("js")</script>
+<style>
+:root{
+  --blue:#0000FF; --blue-2:#2B3BFF; --blue-soft:#EEF0FF;
+  --ink:#0A0B14; --ink-2:#474C5E; --ink-3:#6A7084;
+  --bg:#FFFFFF; --bg-2:#F4F6FB;
+  --line:#0A0B1417; --line-strong:#0A0B1433;
+  --shadow:0 1px 2px #0a0b280a, 0 24px 60px -24px #0a145a2e;
+  --ease:cubic-bezier(.23,1,.32,1); --ease-panel:cubic-bezier(.32,.72,0,1);
+  --wrap:1120px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;font-family:"Instrument Sans",system-ui,sans-serif;color:var(--ink);background:var(--bg);font-size:17px;line-height:1.55;overflow-x:hidden}
+h1,h2,h3{font-weight:500;letter-spacing:-.04em;line-height:1.05;margin:0}
+h2{font-size:clamp(32px,5vw,52px)}
+h3{font-size:20px;letter-spacing:-.02em;line-height:1.25}
+p{margin:0}
+a{color:var(--blue)}
+:focus-visible{outline:2px solid var(--blue);outline-offset:3px;border-radius:6px}
+.wrap{max-width:var(--wrap);margin:0 auto;padding:0 20px}
+section{padding:88px 0}
+.eyebrow{font-size:13px;font-weight:500;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-3);margin-bottom:16px}
+.lead{font-size:19px;color:var(--ink-2);max-width:56ch;margin-top:18px}
+.muted{color:var(--ink-3);font-size:14px}
+.btn{display:inline-flex;align-items:center;gap:8px;border:0;border-radius:999px;padding:13px 22px;font:500 16px/1 inherit;font-family:inherit;cursor:pointer;text-decoration:none;transition:transform .2s var(--ease),background .2s var(--ease)}
+.btn:active{transform:scale(.97)}
+.btn-primary{background:var(--blue);color:#fff}
+.btn-primary:hover{background:var(--blue-2)}
+.btn-ghost{background:var(--bg-2);color:var(--ink)}
+.btn-ghost:hover{background:#e9ecf5}
+.btn[disabled]{opacity:.4;cursor:not-allowed}
+
+/* Estado */
+.tag{display:inline-block;font-size:12px;font-weight:500;padding:3px 10px;border-radius:999px;white-space:nowrap}
+.tag-op{background:var(--blue);color:#fff}
+.tag-pi{background:var(--blue-soft);color:var(--blue)}
+.tag-id{background:transparent;color:var(--ink-2);box-shadow:inset 0 0 0 1px var(--line-strong)}
+
+/* Nav */
+header{position:sticky;top:0;z-index:20;padding:12px 0;background:#ffffffd9;backdrop-filter:blur(10px)}
+.nav{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.brand{font-weight:600;font-size:19px;letter-spacing:-.03em;color:var(--ink);text-decoration:none}
+.brand span{color:var(--blue)}
+.pill{display:none;background:var(--bg-2);border-radius:999px;padding:5px}
+.pill a{display:inline-block;padding:7px 14px;border-radius:999px;color:var(--ink-2);text-decoration:none;font-size:15px}
+.pill a:hover{background:#fff;color:var(--ink)}
+.nav .btn{padding:10px 16px;font-size:15px}
+
+/* Hero */
+.hero{padding:56px 0 72px}
+.hero-grid{display:grid;gap:48px}
+.hero h1{font-size:clamp(42px,8.4vw,88px)}
+.hero h1 em{font-style:normal;color:var(--blue)}
+.hero .actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:32px}
+.ledger{background:var(--bg-2);border-radius:24px;padding:22px;font-size:14px}
+.ledger-row{display:grid;grid-template-columns:auto 1fr auto;gap:12px;align-items:center;background:#fff;border-radius:14px;padding:12px 14px;margin-top:8px;box-shadow:0 1px 2px #0a0b280a}
+.ledger-row:first-of-type{margin-top:12px}
+.dot{width:10px;height:10px;border-radius:50%;background:var(--blue)}
+.dot.off{background:transparent;box-shadow:inset 0 0 0 2px var(--line-strong)}
+.mono{font-variant-numeric:tabular-nums;font-feature-settings:"tnum"}
+.strike{text-decoration:line-through;color:var(--ink-3)}
+
+/* Pasos */
+.steps{display:grid;gap:0;margin-top:48px;position:relative}
+.step{display:grid;grid-template-columns:44px 1fr;gap:18px;padding:22px 0;border-top:1px solid var(--line);opacity:.35;transition:opacity .6s var(--ease)}
+.step.on{opacity:1}
+.step-n{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:var(--bg-2);font-weight:500;transition:background .5s var(--ease),color .5s var(--ease)}
+.step.on .step-n{background:var(--blue);color:#fff}
+.step p{color:var(--ink-2);margin-top:6px;max-width:52ch}
+.callout{margin-top:40px;padding:22px 24px;border-radius:18px;background:var(--blue-soft);color:var(--ink);max-width:720px}
+.callout strong{font-weight:600}
+
+/* Demo */
+.alt{background:var(--bg-2)}
+.demo{margin-top:40px;background:#fff;border-radius:24px;box-shadow:var(--shadow);padding:20px;display:grid;gap:24px}
+.sim-label{display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:600;color:#8a5a00;background:#fff4d6;padding:5px 12px;border-radius:999px}
+.demo-controls{display:flex;flex-wrap:wrap;gap:10px}
+.tokens{display:grid;gap:8px}
+.token{display:grid;grid-template-columns:1fr;gap:10px 14px;align-items:center;padding:14px 16px;border-radius:14px;border:1px solid var(--line);transition:background .4s var(--ease),border-color .4s var(--ease)}
+.token.retired{background:var(--bg-2)}
+.token .meta{font-size:14px;color:var(--ink-2)}
+.token .acts{display:flex;gap:6px;flex-wrap:wrap}
+.token .acts button{font:500 14px inherit;font-family:inherit;border:0;border-radius:999px;padding:8px 14px;cursor:pointer;background:var(--blue-soft);color:var(--blue)}
+.token .acts button:hover{background:#e0e4ff}
+.owner{font-size:13px;font-weight:500}
+.log{font-size:14px;max-height:260px;overflow:auto;border-top:1px solid var(--line);padding-top:12px}
+.log li{padding:6px 0;border-bottom:1px dashed var(--line);color:var(--ink-2)}
+.log li.err{color:#b42318}
+.log ol{margin:0;padding-left:20px}
+.empty{color:var(--ink-3);font-size:15px;padding:18px 0}
+
+/* Tabs */
+.tabs{display:flex;flex-wrap:wrap;gap:4px;background:var(--bg-2);border-radius:22px;padding:5px;margin-top:36px;width:fit-content;max-width:100%}
+.tabs button{border:0;background:transparent;font:500 15px inherit;font-family:inherit;color:var(--ink-2);padding:9px 16px;border-radius:999px;cursor:pointer;white-space:nowrap;transition:background .25s var(--ease)}
+.tabs button[aria-selected="true"]{background:#fff;color:var(--ink);box-shadow:0 1px 2px #0a0b2814}
+.panel{margin-top:28px}
+.ctx{color:var(--ink-2);max-width:62ch}
+.uses{margin-top:24px;border-top:1px solid var(--line-strong)}
+.use{display:grid;gap:6px 24px;padding:20px 0;border-bottom:1px solid var(--line)}
+.use .k{font-size:13px;color:var(--ink-3)}
+.use .note{font-size:13px;color:var(--ink-3);margin-top:4px}
+.risks{margin-top:20px;font-size:15px;color:var(--ink-2)}
+
+/* Casos */
+.cases{margin-top:40px;display:grid;gap:0;border-top:1px solid var(--line-strong)}
+.case{display:grid;gap:10px 40px;padding:28px 0;border-bottom:1px solid var(--line)}
+.case h3{font-size:26px}
+.case .where{color:var(--ink-3);font-size:15px;margin-top:4px}
+.case .lesson{font-weight:500;margin-top:10px}
+
+/* Quiz */
+.quiz{margin-top:40px;display:grid;gap:12px;max-width:760px}
+.q{display:grid;gap:12px;padding:18px 20px;background:#fff;border-radius:16px;border:1px solid var(--line)}
+.q fieldset{border:0;margin:0;padding:0;display:contents}
+.q legend{padding:0;font-weight:500}
+.yn{display:flex;gap:8px}
+.yn label{position:relative}
+.yn input{position:absolute;opacity:0;inset:0;margin:0;cursor:pointer}
+.yn span{display:inline-block;padding:8px 18px;border-radius:999px;background:var(--bg-2);font-size:15px;font-weight:500;transition:background .2s var(--ease),color .2s var(--ease)}
+.yn input:checked+span{background:var(--blue);color:#fff}
+.yn input:focus-visible+span{outline:2px solid var(--blue);outline-offset:3px}
+.verdict{margin-top:20px;max-width:760px;padding:22px 24px;border-radius:18px;background:var(--ink);color:#fff;min-height:84px}
+.verdict .muted{color:#b7bccb}
+
+/* Países */
+.countries{display:flex;flex-wrap:wrap;gap:8px;margin-top:36px}
+.countries button{border:1px solid var(--line-strong);background:#fff;border-radius:999px;padding:9px 16px;font:500 15px inherit;font-family:inherit;cursor:pointer;color:var(--ink-2)}
+.countries button[aria-pressed="true"]{background:var(--ink);color:#fff;border-color:var(--ink)}
+.country{margin-top:28px;display:grid;gap:24px;max-width:900px}
+.country h3{font-size:32px}
+.country dt{font-size:13px;color:var(--ink-3);margin-bottom:4px}
+.country dd{margin:0 0 18px}
+.open-q{padding:16px 18px;border-left:3px solid var(--blue);background:var(--blue-soft);border-radius:0 12px 12px 0;font-size:15px}
+
+/* Paquetes */
+.pkgs{margin-top:44px;display:grid;gap:0;border-top:1px solid var(--line-strong)}
+.pkg{display:grid;grid-template-columns:48px 1fr;gap:6px 18px;padding:24px 0;border-bottom:1px solid var(--line)}
+.pkg .n{color:var(--blue);font-weight:500}
+.pkg .time{grid-column:2;font-size:14px;color:var(--ink-3)}
+.does{display:grid;gap:24px;margin-top:40px}
+.does h3{margin-bottom:8px}
+.does p{color:var(--ink-2)}
+
+/* Contacto */
+.contact-grid{display:grid;gap:40px}
+form{display:grid;gap:16px}
+label.f{display:grid;gap:6px;font-size:14px;font-weight:500}
+input[type=text],input[type=email],select,textarea{font:16px inherit;font-family:inherit;padding:12px 14px;border:1px solid var(--line-strong);border-radius:12px;background:#fff;color:var(--ink);width:100%}
+textarea{min-height:120px;resize:vertical}
+.consent{display:flex;gap:10px;align-items:flex-start;font-size:14px;color:var(--ink-2)}
+.consent input{margin-top:4px;width:18px;height:18px;accent-color:var(--blue)}
+.form-msg{font-size:14px;color:var(--ink-2)}
+footer{padding:40px 0 56px;border-top:1px solid var(--line);font-size:14px;color:var(--ink-3)}
+footer .legal{max-width:70ch;margin-top:12px}
+
+/* Movimiento */
+.js .reveal{opacity:0;transform:translateY(16px);transition:opacity .8s var(--ease),transform .8s var(--ease)}
+.js .reveal.in{opacity:1;transform:none}
+
+@media (min-width:760px){
+  .wrap{padding:0 32px}
+  section{padding:120px 0}
+  .demo{padding:32px}
+  .token{grid-template-columns:1fr auto}
+  .token .acts{justify-content:flex-end}
+  .use{grid-template-columns:1.1fr 1fr 1fr auto;align-items:start}
+  .case{grid-template-columns:1fr 1.6fr}
+  .pkg{grid-template-columns:64px 1fr 180px}
+  .pkg .time{grid-column:auto;text-align:right}
+  .does{grid-template-columns:1fr 1fr}
+  .country{grid-template-columns:1.3fr 1fr}
+}
+@media (min-width:980px){
+  .pill{display:flex}
+  .hero{padding:96px 0 120px}
+  .hero-grid{grid-template-columns:1.35fr 1fr;align-items:end}
+  .demo{grid-template-columns:1.4fr 1fr}
+  .contact-grid{grid-template-columns:1fr 1.2fr}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{transition:none!important;animation:none!important}
+  .reveal{opacity:1;transform:none}
+  .step{opacity:1}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap nav">
+    <a class="brand" href="#top" aria-label="WaveWare Solutions, inicio">Wave<span>Ware</span></a>
+    <nav class="pill" aria-label="Secciones">
+      <a href="#como">Cómo funciona</a>
+      <a href="#demo">Demo</a>
+      <a href="#areas">Áreas</a>
+      <a href="#necesitas">¿Lo necesitas?</a>
+      <a href="#trabajo">Cómo trabajamos</a>
+    </nav>
+    <a class="btn btn-primary" href="#contacto">Cuéntanos tu caso</a>
+  </div>
+</header>
+
+<main id="top">
+
+<!-- 1. Hero -->
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <p class="eyebrow">WaveWare Solutions · Blockchain y tokenización</p>
+      <h1>Tokenización para <em>energía</em> y materias primas</h1>
+      <p class="lead">Convertimos contratos, lotes y certificados en registros que varias partes pueden comprobar.</p>
+      <div class="actions">
+        <a class="btn btn-primary" href="#contacto">Cuéntanos tu caso</a>
+        <a class="btn btn-ghost" href="#como">Ver cómo funciona</a>
+      </div>
+    </div>
+    <div class="ledger" aria-label="Ejemplo de registro compartido (ilustrativo)">
+      <div class="muted">Registro compartido · ejemplo ilustrativo</div>
+      <div class="ledger-row"><span class="dot"></span><span>1 MWh · 14:00–15:00 · emitido</span><span class="muted mono">Generadora</span></div>
+      <div class="ledger-row"><span class="dot"></span><span>Transferido al comprador</span><span class="muted mono">Industria</span></div>
+      <div class="ledger-row"><span class="dot off"></span><span class="strike">Retirado · no puede usarse otra vez</span><span class="muted mono">Cerrado</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- 2. Qué es -->
+<section id="como" class="alt">
+  <div class="wrap">
+    <p class="eyebrow">Qué es</p>
+    <h2 class="reveal">Una ficha digital que representa un derecho</h2>
+    <p class="lead reveal">Un MWh, la cuota de un fondo, un lote en un almacén o un cobro futuro. La blockchain es el libro donde varias partes ven el mismo registro, y lo confirmado es muy difícil de alterar.</p>
+    <ol class="steps" aria-label="Cuatro pasos">
+      <li class="step"><span class="step-n">1</span><div><h3>Existe un activo o contrato real</h3><p>Energía generada, grano almacenado, un préstamo firmado.</p></div></li>
+      <li class="step"><span class="step-n">2</span><div><h3>Un emisor crea el token</h3><p>Define qué derecho da, a quién y bajo qué reglas.</p></div></li>
+      <li class="step"><span class="step-n">3</span><div><h3>Se entrega o transfiere</h3><p>Cada movimiento queda registrado y cualquiera de las partes puede comprobarlo.</p></div></li>
+      <li class="step"><span class="step-n">4</span><div><h3>Se canjea o se destruye</h3><p>Al cumplirse el derecho, el token se retira y no puede usarse dos veces.</p></div></li>
+    </ol>
+    <p class="callout reveal"><strong>El límite central:</strong> la blockchain no comprueba que el dato de entrada sea cierto. Hacen falta medidores, inspectores, almacenes o auditores confiables.</p>
+  </div>
+</section>
+
+<!-- 3. Demo -->
+<section id="demo">
+  <div class="wrap">
+    <p class="eyebrow">Demo interactiva</p>
+    <h2 class="reveal">Certificado de energía verde por hora</h2>
+    <p class="lead reveal">Carga lecturas, emite un token por bloque de energía, transfiérelo a un comprador y retíralo. Intenta retirarlo dos veces.</p>
+    <div class="demo reveal">
+      <div>
+        <span class="sim-label">⚠ Simulación · sin blockchain, billeteras ni fondos reales</span>
+        <div class="demo-controls" style="margin-top:18px">
+          <button class="btn btn-ghost" id="d-load">1. Cargar lecturas</button>
+          <button class="btn btn-primary" id="d-issue" disabled>2. Emitir certificados</button>
+          <button class="btn btn-ghost" id="d-reset">Reiniciar</button>
+        </div>
+        <div class="tokens" id="d-tokens" aria-live="polite" style="margin-top:20px"><p class="empty">Aún no hay lecturas. Empieza por el paso 1.</p></div>
+      </div>
+      <div>
+        <h3>Registro</h3>
+        <p class="muted" style="margin-top:4px">Lo que verían todas las partes.</p>
+        <div class="log"><ol id="d-log"></ol></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 4. Áreas -->
+<section id="areas" class="alt">
+  <div class="wrap">
+    <p class="eyebrow">Áreas</p>
+    <h2 class="reveal">Dónde puede servir</h2>
+    <p class="lead reveal">Cada uso lleva su estado: <span class="tag tag-op">Operando</span> hay un sistema en funcionamiento según fuentes publicadas; <span class="tag tag-pi">Piloto</span> en pruebas o anunciado; <span class="tag tag-id">Idea</span> propuesta nuestra, sin validar con clientes.</p>
+    <div class="tabs" role="tablist" aria-label="Áreas" id="a-tabs"></div>
+    <div class="panel" id="a-panel" role="tabpanel"></div>
+  </div>
+</section>
+
+<!-- 5. Casos -->
+<section id="casos">
+  <div class="wrap">
+    <p class="eyebrow">Casos del mundo</p>
+    <h2 class="reveal">Quién ya lo está haciendo</h2>
+    <p class="lead reveal">Ejemplos públicos para aprender. <strong>No son clientes de WaveWare.</strong></p>
+    <div class="cases" id="cases"></div>
+  </div>
+</section>
+
+<!-- 6. ¿Realmente lo necesitas? -->
+<section id="necesitas" class="alt">
+  <div class="wrap">
+    <p class="eyebrow">Prueba de utilidad</p>
+    <h2 class="reveal">¿Realmente necesitas blockchain?</h2>
+    <p class="lead reveal">Cuatro preguntas que hacemos antes de proponerla. Muchas veces la respuesta honesta es una base de datos normal.</p>
+    <form class="quiz" id="quiz" onsubmit="return false"></form>
+    <div class="verdict" id="verdict" aria-live="polite"><p class="muted">Responde las cuatro preguntas para ver el resultado.</p></div>
+  </div>
+</section>
+
+<!-- 7. Bolivia y región -->
+<section id="region">
+  <div class="wrap">
+    <p class="eyebrow">Bolivia y región</p>
+    <h2 class="reveal">El marco cambia por país</h2>
+    <p class="lead reveal">Resumen informativo con fecha de corte 23 de diciembre de 2026. Debe revisarse con un abogado antes de cualquier proyecto.</p>
+    <div class="countries" id="countries" role="group" aria-label="Elegir país"></div>
+    <div class="country" id="country" aria-live="polite"></div>
+  </div>
+</section>
+
+<!-- 8. Cómo trabajamos -->
+<section id="trabajo" class="alt">
+  <div class="wrap">
+    <p class="eyebrow">Cómo trabajamos</p>
+    <h2 class="reveal">Empezar pequeño, decidir con datos</h2>
+    <p class="lead reveal">Sprints de dos semanas. Elegimos la red en el diagnóstico (XRP Ledger, redes compatibles con Ethereum o una red permisionada), no antes.</p>
+    <div class="pkgs" id="pkgs"></div>
+    <div class="does">
+      <div><h3>Qué hacemos</h3><p>Diseño del caso, software, integración con medidores y ERP, contratos o configuración de tokens, paneles, seguridad y QA.</p></div>
+      <div><h3>Qué no hacemos</h3><p>Emitir valores, custodiar fondos o claves de terceros, intermediar ni prometer rendimientos. Somos proveedores de tecnología para empresas y entidades autorizadas.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 9. Contacto -->
+<section id="contacto">
+  <div class="wrap contact-grid">
+    <div>
+      <p class="eyebrow">Contacto</p>
+      <h2>Cuéntanos tu caso</h2>
+      <p class="lead">Si no hace falta blockchain, te lo diremos.</p>
+      <p style="margin-top:24px"><a href="mailto:contact@wavewaresolutions.com">contact@wavewaresolutions.com</a><br><a href="tel:+17867615225">+1 (786) 761-5225</a></p>
+      <p class="muted" style="margin-top:8px">Miami Beach · La Paz · Lima</p>
+    </div>
+    <form id="contact" novalidate>
+      <label class="f">Nombre<input type="text" name="nombre" autocomplete="name" required></label>
+      <label class="f">Correo de trabajo<input type="email" name="correo" autocomplete="email" required></label>
+      <label class="f">Sector
+        <select name="sector">
+          <option>Energía</option><option>Agroindustria</option><option>Minería</option><option>Finanzas</option><option>Centros de datos</option><option>Otro</option>
+        </select>
+      </label>
+      <label class="f">Tu caso, en pocas líneas<textarea name="caso" required></textarea></label>
+      <label class="consent"><input type="checkbox" name="ok" required> Acepto que WaveWare Solutions use estos datos solo para responder a mi consulta.</label>
+      <div><button class="btn btn-primary" type="submit">Enviar</button></div>
+      <p class="form-msg" id="form-msg" role="status"></p>
+    </form>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <div>© WaveWare Solutions · <a href="https://www.wavewaresolutions.com/es">wavewaresolutions.com</a></div>
+    <p class="legal">Contenido informativo. No es una oferta de inversión ni asesoría legal o financiera. Los casos citados pertenecen a sus titulares y no implican relación con WaveWare Solutions.</p>
+  </div>
+</footer>
+
+<script src="data.js"></script>
+<script>
+(function(){
+const C = window.CONTENT;
+const $ = (s, r=document) => r.querySelector(s);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const TAG = {op:"Operando", pi:"Piloto", id:"Idea"};
+const tag = e => `<span class="tag tag-${e}">${TAG[e]}</span>`;
+const src = (url, label="Fuente") => url ? `<a href="${esc(url)}" target="_blank" rel="noopener">${esc(label)} ↗</a>` : "";
+
+/* Reveal + pasos al hacer scroll */
+const io = new IntersectionObserver(es => es.forEach(e => {
+  if (e.isIntersecting){ e.target.classList.add(e.target.classList.contains("step") ? "on" : "in"); io.unobserve(e.target); }
+}), {rootMargin:"0px 0px -20% 0px"});
+document.querySelectorAll(".reveal,.step").forEach(el => io.observe(el));
+
+/* Áreas */
+const keys = Object.keys(C.areas);
+$("#a-tabs").innerHTML = keys.map((k,i) =>
+  `<button role="tab" id="tab-${k}" aria-selected="${i===0}" tabindex="${i===0?0:-1}" data-k="${k}">${esc(C.areas[k].label)}</button>`).join("");
+function showArea(k){
+  const a = C.areas[k];
+  document.querySelectorAll("#a-tabs button").forEach(b => { const on = b.dataset.k===k; b.setAttribute("aria-selected", on); b.tabIndex = on?0:-1; });
+  $("#a-panel").setAttribute("aria-labelledby", "tab-"+k);
+  $("#a-panel").innerHTML = `
+    <p class="ctx">${esc(a.context)} ${src(a.contextSrc)}</p>
+    <div class="uses">${a.rows.map(r => `
+      <div class="use">
+        <div><h3>${esc(r.uso)}</h3>${r.nota?`<p class="note">${esc(r.nota)}</p>`:""}</div>
+        <div><div class="k">Problema</div>${esc(r.problema)}</div>
+        <div><div class="k">Qué representa el token</div>${esc(r.token)}</div>
+        <div>${tag(r.estado)}</div>
+      </div>`).join("")}</div>
+    <p class="risks"><strong>Riesgos:</strong> ${esc(a.risks)}</p>`;
+}
+$("#a-tabs").addEventListener("click", e => { const b = e.target.closest("button"); if (b) showArea(b.dataset.k); });
+$("#a-tabs").addEventListener("keydown", e => {
+  if (!["ArrowLeft","ArrowRight"].includes(e.key)) return;
+  const i = keys.indexOf(document.activeElement.dataset.k);
+  const n = keys[(i + (e.key==="ArrowRight"?1:-1) + keys.length) % keys.length];
+  showArea(n); $("#tab-"+n).focus();
+});
+showArea(keys[0]);
+
+/* Casos */
+$("#cases").innerHTML = C.cases.map(c => `
+  <article class="case">
+    <div><h3>${esc(c.name)}</h3><p class="where">${esc(c.where)}</p><p style="margin-top:10px">${tag(c.estado)}</p></div>
+    <div><p>${esc(c.what)}</p><p class="lesson">Lección: ${esc(c.lesson)}</p>
+      <p class="muted" style="margin-top:8px">${src(c.src)}${c.srcNote?` · ${esc(c.srcNote)}`:""}</p></div>
+  </article>`).join("");
+
+/* Cuestionario */
+$("#quiz").innerHTML = C.quiz.map((q,i) => `
+  <div class="q"><fieldset>
+    <legend>${i+1}. ${esc(q)}</legend>
+    <div class="yn">
+      <label><input type="radio" name="q${i}" value="1"><span>Sí</span></label>
+      <label><input type="radio" name="q${i}" value="0"><span>No</span></label>
+    </div>
+  </fieldset></div>`).join("");
+function verdict(a){ // a: array de true/false, una por pregunta
+  if (!a[0] || !a[1]) return ["Una base de datos normal probablemente baste.", "Sin varias partes con registros separados, o sin necesidad de probar origen, propiedad o uso único, blockchain añade costo sin beneficio claro."];
+  if (!a[2]) return ["Primero, la fuente de datos.", "La blockchain no verifica que el dato sea cierto. Antes de tokenizar hace falta un medidor, inspector, almacén o auditor confiable."];
+  if (!a[3]) return ["Primero, la consulta legal.", "Sin un marco que reconozca el derecho que representa el token, el registro no vale fuera del sistema. Conviene empezar por un mapa legal."];
+  return ["Vale la pena un diagnóstico.", "Tu caso cumple las cuatro condiciones. El siguiente paso es definir el caso de uso, los datos y la red en un sprint de dos semanas."];
+}
+$("#quiz").addEventListener("change", () => {
+  const a = C.quiz.map((_,i) => { const r = $(`input[name=q${i}]:checked`); return r ? r.value==="1" : null; });
+  if (a.includes(null)) return;
+  const [t, d] = verdict(a);
+  $("#verdict").innerHTML = `<h3>${esc(t)}</h3><p class="muted" style="margin-top:8px">${esc(d)}</p>`;
+});
+
+/* Países */
+$("#countries").innerHTML = C.countries.map((c,i) => `<button aria-pressed="${i===0}" data-id="${c.id}">${esc(c.name)}</button>`).join("");
+function showCountry(id){
+  const c = C.countries.find(x => x.id===id);
+  document.querySelectorAll("#countries button").forEach(b => b.setAttribute("aria-pressed", b.dataset.id===id));
+  $("#country").innerHTML = `
+    <div><h3>${esc(c.name)}</h3>
+      <dl style="margin-top:20px"><dt>Situación</dt><dd>${esc(c.situacion)}</dd><dt>Enfoque sugerido</dt><dd>${esc(c.enfoque)}</dd></dl>
+      <p class="muted">${c.src ? src(c.src, c.srcLabel) : "Ver casos del mundo."}</p></div>
+    <div>${c.open ? `<p class="open-q">${esc(c.open)}</p>` : ""}</div>`;
+}
+$("#countries").addEventListener("click", e => { const b = e.target.closest("button"); if (b) showCountry(b.dataset.id); });
+showCountry(C.countries[0].id);
+
+/* Paquetes */
+$("#pkgs").innerHTML = C.packages.map(p => `
+  <div class="pkg"><span class="n mono">${p.n}</span><div><h3>${esc(p.name)}</h3><p style="color:var(--ink-2);margin-top:4px">${esc(p.what)}</p></div><span class="time">${esc(p.time)}</span></div>`).join("");
+
+/* Demo: estado en memoria, nada sale del navegador */
+const READINGS = [
+  {h:"10:00–11:00", mwh:2.4}, {h:"11:00–12:00", mwh:3.1}, {h:"12:00–13:00", mwh:3.6}, {h:"13:00–14:00", mwh:3.2}
+];
+let tokens = [], loaded = false, seq = 0;
+const logEl = $("#d-log");
+function log(msg, err){ const li = document.createElement("li"); li.textContent = `#${++seq} · ${msg}`; if (err) li.className="err"; logEl.prepend(li); }
+function renderTokens(){
+  const box = $("#d-tokens");
+  if (!loaded){ box.innerHTML = `<p class="empty">Aún no hay lecturas. Empieza por el paso 1.</p>`; return; }
+  if (!tokens.length){ box.innerHTML = READINGS.map(r => `<div class="token"><div><strong>Lectura ${r.h}</strong><div class="meta">${r.mwh} MWh · Planta solar (simulada)</div></div><span class="owner muted">Sin emitir</span></div>`).join(""); return; }
+  box.innerHTML = tokens.map((t,i) => `
+    <div class="token ${t.retired?"retired":""}">
+      <div><strong class="mono ${t.retired?"strike":""}">${t.id}</strong>
+        <div class="meta">${t.mwh} MWh · ${t.h} · Titular: <span class="owner">${t.owner}</span>${t.retired?" · Retirado":""}</div></div>
+      <div class="acts">
+        ${t.owner==="Generadora" && !t.retired ? `<button data-a="tx" data-i="${i}">Transferir</button>` : ""}
+        <button data-a="ret" data-i="${i}">Retirar</button>
+      </div>
+    </div>`).join("");
+}
+$("#d-load").onclick = () => { if (loaded) return; loaded = true; log(`Medidor envía ${READINGS.length} lecturas horarias firmadas.`); $("#d-load").disabled = true; $("#d-issue").disabled = false; renderTokens(); };
+$("#d-issue").onclick = () => {
+  tokens = READINGS.map((r,i) => ({id:`CEV-${String(i+1).padStart(3,"0")}`, h:r.h, mwh:r.mwh, owner:"Generadora", retired:false}));
+  tokens.forEach(t => log(`Emitido ${t.id} (${t.mwh} MWh, ${t.h}) a Generadora.`));
+  $("#d-issue").disabled = true; renderTokens();
+};
+$("#d-tokens").addEventListener("click", e => {
+  const b = e.target.closest("button[data-a]"); if (!b) return;
+  const t = tokens[+b.dataset.i];
+  if (b.dataset.a==="tx"){ t.owner = "Comprador"; log(`${t.id} transferido de Generadora a Comprador.`); }
+  else if (t.retired){ log(`Rechazado: ${t.id} ya fue retirado. No puede usarse dos veces.`, true); }
+  else { t.retired = true; log(`${t.id} retirado por ${t.owner}. Queda cerrado.`); }
+  renderTokens();
+});
+$("#d-reset").onclick = () => { tokens = []; loaded = false; seq = 0; logEl.innerHTML = ""; $("#d-load").disabled = false; $("#d-issue").disabled = true; renderTokens(); };
+
+/* Contacto: sin backend, abre el correo del usuario con el mensaje armado */
+// shortcut: usa mailto; cambiar por un endpoint propio cuando WaveWare defina dónde llegan los formularios.
+$("#contact").addEventListener("submit", e => {
+  e.preventDefault();
+  const f = e.target, msg = $("#form-msg");
+  if (!f.checkValidity()){ msg.textContent = "Completa todos los campos y acepta el uso de datos."; f.reportValidity(); return; }
+  const d = new FormData(f);
+  const body = `Nombre: ${d.get("nombre")}\nCorreo: ${d.get("correo")}\nSector: ${d.get("sector")}\n\n${d.get("caso")}`;
+  location.href = `mailto:contact@wavewaresolutions.com?subject=${encodeURIComponent("Tokenización: " + d.get("sector"))}&body=${encodeURIComponent(body)}`;
+  msg.textContent = "Abrimos tu aplicación de correo con el mensaje listo para enviar.";
+});
+
+/* Autocomprobación de la lógica del cuestionario */
+console.assert(verdict([false,true,true,true])[0].startsWith("Una base"), "q1 no");
+console.assert(verdict([true,true,false,true])[0].startsWith("Primero, la fuente"), "q3 no");
+console.assert(verdict([true,true,true,true])[0].startsWith("Vale"), "todo sí");
+})();
+</script>
+</body>
+</html>
