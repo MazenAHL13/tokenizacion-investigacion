@@ -349,6 +349,16 @@ body.lock{overflow:hidden}
 
 
 /* XRPL y estrategia */
+.whatis{margin-top:28px;border:2px solid var(--in);border-radius:var(--r);padding:26px;background:#fff}
+.whatis h3{font-size:clamp(22px,2.6vw,28px);margin-bottom:10px}
+.whatis > p{font-size:17px;line-height:1.55}
+.wi-grid{display:grid;gap:10px;margin:18px 0;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr))}
+.wi-grid div{background:var(--band);border-radius:14px;padding:14px 16px;font-size:15.5px;color:var(--ink2);line-height:1.45}
+.wi-grid small{display:block;font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--in);margin-bottom:4px}
+.whatis .wi-names{margin-top:12px;font-size:15.5px;color:var(--ink2)}
+.whatis .wi-src{margin-top:12px;font-size:14px}
+.whatis .wi-src a{color:var(--ink2)}
+
 .xs{--c:var(--in)}
 .xs h3.sub{font-size:clamp(22px,2.6vw,28px);margin:48px 0 14px}
 .xs .tl{margin-top:8px}
@@ -631,6 +641,20 @@ body.lock{overflow:hidden}
     <p class="eyebrow">XRP Ledger a fondo</p>
     <h2 class="rv">Por qué aparece tanto XRPL y cómo se crea un token en ella</h2>
     <p class="lead rv">4 de los 13 casos usan XRP Ledger: Enertoken, RZK, CSD BR y Enerdex. La red tenía unos <mark>USD 4.180 M en activos reales tokenizados</mark> a mediados de 2026, unas 28 veces más que un año antes. Pero ojo: <mark>casi todo ese valor es «representado»</mark> (registros que no se transfieren libremente). Solo el token de energía JMWH aportaba más de USD 2.000 M.</p>
+
+    <div class="whatis rv">
+      <h3>¿Qué es XRPL?</h3>
+      <p><b>Una blockchain propia e independiente</b>, en funcionamiento desde 2012, con sus propios servidores, su propio sistema de validación (consenso) y su propia moneda, XRP. <mark>No es una capa encima de Solana, BNB ni Ethereum.</mark> «Ledger» significa libro contable: toda blockchain lo es.</p>
+      <div class="wi-grid">
+        <div><small>Los tokens viven en XRPL</small>JMWH de Enertoken o las cuotas de CSD BR se emiten, se transfieren y se queman en XRPL; no viajan por otra red.</div>
+        <div><small>Especializada, no general</small>Ethereum o Solana permiten programar casi todo; XRPL ya trae los controles regulatorios para emitir y pagar.</div>
+        <div><small>A veces es solo la contabilidad</small>En el registro espejo (CSD BR, RZK), el registro oficial sigue fuera y XRPL guarda una copia verificable. El dinero real va por bancos.</div>
+        <div><small>Conexión con otras redes</small>Hay puentes y una red lateral compatible con Ethereum, y algunos emiten en varias redes. Cada red lleva su propia contabilidad.</div>
+      </div>
+      <p class="wi-an"><b>Comparación:</b> cada blockchain es como un sistema bancario distinto, con sus propias cuentas. Ethereum es un banco donde diseñas cualquier producto; XRPL, un banco especializado en emitir y transferir activos con los controles ya incluidos.</p>
+      <p class="wi-names"><b>XRPL</b> = la red · <b>XRP</b> = su moneda (paga comisiones y reservas) · <b>Ripple</b> = la empresa que más desarrolla sobre ella; no es dueña de la red.</p>
+      <p class="wi-src"><a href="https://xrpl.org/docs/introduction/what-is-the-xrp-ledger" target="_blank" rel="noopener">XRPL.org: qué es XRP Ledger ↗</a> · <a href="https://xrpl.org/about/history" target="_blank" rel="noopener">historia ↗</a> · <a href="https://xrpl.org/docs/concepts/consensus-protocol" target="_blank" rel="noopener">consenso ↗</a> · <a href="https://xrpl.org/docs/concepts/xrpl-sidechains" target="_blank" rel="noopener">redes laterales ↗</a></p>
+    </div>
 
     <h3 class="sub">Qué trae XRPL «de fábrica»</h3>
     <div class="spec">
