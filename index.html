@@ -348,6 +348,18 @@ body.lock{overflow:hidden}
 @media (prefers-reduced-motion:reduce){#detail{transition:none}}
 
 
+
+/* Estructura por capítulos */
+.chap{display:inline-flex;align-items:center;gap:10px;font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--ink);margin-bottom:14px}
+.chap span{width:28px;height:28px;border-radius:50%;background:var(--ink);color:#fff;display:grid;place-items:center;font-size:14px;letter-spacing:0}
+.dark .chap{color:#fff}.dark .chap span{background:#fff;color:var(--ink)}
+a.key{display:flex;flex-direction:column;color:inherit;text-decoration:none;transition:border-color .2s var(--ease),transform .2s var(--ease)}
+a.key:hover{border-color:var(--ink);transform:translateY(-2px)}
+.key small{font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--ink3);margin-bottom:8px}
+.key .go{margin-top:auto;padding-top:14px;font-weight:600;font-size:15px}
+.weak{margin-top:20px;padding:16px 20px;border-radius:14px;background:var(--pi-s);font-size:16.5px}
+@media (min-width:980px){.keys{grid-template-columns:repeat(3,1fr)}}
+
 /* XRPL y estrategia */
 .whatis{margin-top:28px;border:2px solid var(--in);border-radius:var(--r);padding:26px;background:#fff}
 .whatis h3{font-size:clamp(22px,2.6vw,28px);margin-bottom:10px}
@@ -415,16 +427,12 @@ body.lock{overflow:hidden}
   <div class="wrap nav">
     <a class="logo" href="#top">Tokenización <span>· investigación</span></a>
     <nav aria-label="Secciones">
-      <a href="#casos">Casos</a>
-      <a href="#redes">Redes</a>
+      <a href="#claves">Lo esencial</a>
+      <a href="#casos">1 · Ejemplos</a>
+      <a href="#mercado">2 · Mercado</a>
+      <a href="#propuesta">3 · Propuesta</a>
+      <a href="#como">4 · Cómo y por qué</a>
       <a href="#xrpl">XRPL</a>
-      <a href="#estrategia">Estrategia</a>
-      <a href="#sector-dc">Centros de datos</a>
-      <a href="#sector-en">Energía</a>
-      <a href="#sector-co">Commodities</a>
-      <a href="#como">Cómo funciona</a>
-      <a href="#bolivia">Bolivia</a>
-      <a href="#propuesta">Propuesta</a>
     </nav>
   </div>
 </header>
@@ -447,24 +455,40 @@ body.lock{overflow:hidden}
   </div>
 </section>
 
-<!-- CLAVES -->
+
+
+
+
+
+
+
+
+
+
+
+
+<!-- LO ESENCIAL -->
 <section class="band" id="claves">
   <div class="wrap">
-    <p class="eyebrow">En 30 segundos</p>
-    <h2 class="rv">Cuatro conclusiones</h2>
+    <p class="eyebrow">Lo esencial en 1 minuto</p>
+    <h2 class="rv">Seis conclusiones de la investigación</h2>
     <div class="keys">
-      <div class="key rv"><h3>Sirve para <mark>registrar, comprobar y repartir</mark></h3><p>Funciona cuando varias partes necesitan confiar en el mismo registro. No genera energía ni construye redes.</p></div>
-      <div class="key rv"><h3>Ya hay <mark>usos reales</mark> en la región</h3><p>Energía en Argentina (Enertoken), fondos en Brasil (CSD BR) y grano (Agrotoken). En commodities domina el oro.</p></div>
-      <div class="key rv"><h3>El punto débil es <mark>el dato de entrada</mark></h3><p>La blockchain no verifica que una lectura o un lote sean reales. Hacen falta medidores, almacenes o auditores confiables.</p></div>
-      <div class="key rv"><h3>Empezar por <mark>trazabilidad y certificados</mark></h3><p>Es la oportunidad con menos carga regulatoria para un proveedor de tecnología. Requiere confirmación legal.</p></div>
+      <a class="key rv" href="#como"><small>Qué es</small><h3>Una <mark>ficha digital</mark> que representa algo real</h3><p>1 MWh, 1 tonelada de grano, una cuota de fondo, una onza de oro. Sirve cuando <b>varias partes deben confiar en el mismo registro</b>.</p><span class="go">Cómo funciona →</span></a>
+      <a class="key rv" href="#casos"><small>Ejemplos</small><h3><span class="num" id="n-op2">7</span> casos <mark>ya operan</mark>, varios en la región</h3><p>Enertoken (energía, Argentina, &gt; USD 800 M), Agrotoken (grano, Argentina), CSD BR (fondos, Brasil), PAXG (oro).</p><span class="go">Ver los 13 casos →</span></a>
+      <a class="key rv" href="#casos"><small>Problemas que resuelve</small><h3>Evita <mark>contar dos veces</mark> y conciliar a mano</h3><p>Garantías verificables para crédito, energía que se quema al consumirse, dinero que deja de quedar atrapado.</p><span class="go">Ver ejemplos →</span></a>
+      <a class="key rv" href="#mercado"><small>Lo que más genera</small><h3>La plata está en <mark>operar, no en emitir</mark></h3><p>En Securitize, el servicio recurrente creció +201 % y la emisión quedó plana. Falta integración y claridad legal.</p><span class="go">Ver el mercado →</span></a>
+      <a class="key rv" href="#propuesta"><small>Qué ofrecemos primero</small><h3><mark>Trazabilidad y certificados</mark> para agro y minería</h3><p>Como proveedor de tecnología de quien tiene licencia. Sin token propio: en Bolivia venderlo exige licencia de ASFI.</p><span class="go">Ver la propuesta →</span></a>
+      <a class="key rv" href="#xrpl"><small>Tecnología</small><h3><mark>XRP Ledger</mark> como especialidad</h3><p>Trae los controles regulatorios incluidos y es barata. El diferenciador real es la capa de datos que alimenta el token.</p><span class="go">Ver XRPL →</span></a>
     </div>
+    <p class="weak rv"><b>Punto débil de todo esto:</b> la blockchain no verifica que una lectura o un lote sean reales. Hacen falta medidores, almacenes o auditores confiables.</p>
   </div>
 </section>
 
-<!-- CASOS -->
+
+<!-- 1 · EJEMPLOS -->
 <section id="casos">
   <div class="wrap">
-    <p class="eyebrow">Lo que ya se está haciendo</p>
+    <p class="chap"><span>1</span>Ejemplos</p>
     <h2 class="rv">Casos reales, por sector</h2>
     <p class="lead rv">Cada caso responde tres preguntas: <mark>qué problema había</mark>, qué hicieron y <mark>por qué la tokenización ayuda</mark> (o no). Filtra por sector o muestra solo lo que ya está en operación. <strong>Haz clic en un caso</strong> para ver cómo funciona por dentro: qué red usa, cómo y por qué.</p>
     <p class="gloss-t">Antes de leer: seis palabras que vas a ver</p>
@@ -473,21 +497,6 @@ body.lock{overflow:hidden}
     <p class="result-count" id="count" aria-live="polite"></p>
     <div class="cases" id="cases"></div>
     <p class="result-count" style="margin-top:22px"><span class="st st-op">Operando</span> sistema en funcionamiento según fuentes publicadas &nbsp; <span class="st st-pi">Piloto</span> en pruebas o anunciado &nbsp; <span class="st st-ref">Referencia</span> no es tokenización, pero es relevante. Ninguno es cliente de WaveWare.</p>
-  </div>
-</section>
-
-<!-- REDES Y ESTRATEGIAS -->
-<section class="band" id="redes">
-  <div class="wrap">
-    <p class="eyebrow">Por dentro</p>
-    <h2 class="rv">Qué redes usan y cuándo conviene cada una</h2>
-    <p class="lead rv">Lo que ofrece cada red sale de su documentación o de los propios casos. <mark>«Cuándo conviene» es nuestro análisis.</mark> Ninguno de los casos estudiados usa Avalanche ni Solana como red principal.</p>
-    <div class="nets" id="nets"></div>
-    <div class="strat rv">
-      <h3 style="font-size:clamp(24px,3vw,32px)">Seis estrategias distintas</h3>
-      <p class="lead" style="margin-top:8px">Más importante que la red es <mark>qué hace el token</mark>: copiar un registro, circular en un mercado cerrado, circular libremente o solo dejar constancia.</p>
-      <table class="strat-t"><thead><tr><th>Estrategia</th><th>Qué es</th><th>A favor</th><th>En contra</th><th>Cuándo conviene</th><th>Casos</th></tr></thead><tbody id="strats"></tbody></table>
-    </div>
   </div>
 </section>
 
@@ -571,9 +580,128 @@ body.lock{overflow:hidden}
   </div>
 </section>
 
-<!-- CÓMO FUNCIONA -->
+<!-- 2 · MERCADO -->
+<span id="estrategia" aria-hidden="true"></span>
+<section class="xs" id="mercado">
+  <div class="wrap">
+    <p class="chap"><span>2</span>Mercado</p>
+    <h2 class="rv">Dónde está la demanda y qué servicio deja más dinero</h2>
+    <p class="lead rv"><mark>Lo que más crece no es emitir tokens, sino operarlos</mark>: integrar datos, administrar y reportar cada mes. Y el mayor freno del mercado es la claridad legal.</p>
+
+    <h3 class="sub">Lo que el mercado pide hoy</h3>
+    <div class="nums">
+      <div><b>USD 39.700 M</b><span>activos reales tokenizados que circulan (sin stablecoins), dic. 2026 · RWA.xyz</span></div>
+      <div><b>73 %</b><span>de 300 instituciones citan la incertidumbre regulatoria como su mayor freno · Broadridge 2025</span></div>
+      <div><b>USD 18,9 billones</b><span>proyección para 2033. Es una estimación de Ripple y BCG, no un hecho</span></div>
+      <div><b>≈ USD 100.000 M</b><span>brecha de financiamiento de pymes en América Latina y el Caribe · IFC</span></div>
+    </div>
+    <div class="bar2" style="margin-top:22px" aria-label="Composición del mercado tokenizado, agosto 2026">
+      <div><span>Bonos del Tesoro de EE. UU.</span><i style="width:100%"></i><span>42,7 %</span></div>
+      <div><span>Materias primas (sobre todo oro)</span><i style="width:28%"></i><span>12,1 %</span></div>
+      <div><span>Crédito privado</span><i style="width:20%"></i><span>8,4 %</span></div>
+      <div><span>Acciones y ETF</span><i style="width:14%"></i><span>6 %</span></div>
+    </div>
+    <p class="d-note">Composición según datos de RWA.xyz recogidos por un agregador (agosto de 2026). Otras fuentes difieren.</p>
+    <div class="pc" style="margin-top:18px">
+      <div class="p"><h3>Necesidades confirmadas</h3><ul><li><b>Integración e infraestructura:</b> en una encuesta a 16 bancos grandes, la demanda va por delante; faltan documentación, integración e infraestructura (SODA/Fireblocks 2026).</li><li><b>Claridad legal:</b> es el freno número uno.</li><li><b>Interoperabilidad</b> entre redes y plataformas (Baker McKenzie).</li><li><b>Garantías verificables</b> para dar crédito sobre inventario, energía o grano (casos Agrotoken y Shanghái).</li></ul></div>
+      <div class="c"><h3>Advertencias</h3><ul><li>Las encuestas son de empresas que venden tecnología de tokenización.</li><li>Lo que más crece son bonos del Tesoro y oro: activos financieros con custodia madura, no proyectos de energía.</li><li>No encontramos datos públicos sobre demanda de consultoría en Bolivia.</li></ul></div>
+    </div>
+
+    <h3 class="sub">¿Qué servicio deja más dinero?</h3>
+    <p class="lead" style="margin-top:0">El único dato público y auditado es el de <mark>Securitize</mark>, la plataforma de tokenización más grande que cotiza en bolsa. En el primer trimestre de 2026:</p>
+    <div class="bar2" aria-label="Ingresos de Securitize, primer trimestre de 2026">
+      <div class="g"><span>Administración de activos (recurrente)</span><i style="width:75%"></i><span>USD 8,3 M · +201 %</span></div>
+      <div><span>Tokenización (emisión e integración)</span><i style="width:100%"></i><span>USD 11,1 M · −1 %</span></div>
+    </div>
+    <p class="ours"><small>Lectura</small><mark>Lo que crece es el servicio recurrente</mark> (administrar fondos ya tokenizados, reportes, registro de titulares), no la emisión. Aun así, Securitize perdió USD 7,9 M ese trimestre: la tokenización por sí sola todavía no es un negocio muy rentable ni para el líder. Su director financiero dijo que hoy se cobra por muy poco del volumen que pasa por la plataforma.</p>
+
+    <ol class="srcs" style="margin-top:20px">
+      <li><a href="https://app.rwa.xyz/" target="_blank" rel="noopener">RWA.xyz: panorama del mercado (dato en vivo) ↗</a></li>
+      <li><a href="https://ripple.com/ripple-press/global-financial-infrastructure-entering-a-new-era/" target="_blank" rel="noopener">Ripple y BCG: proyección a 2033 (abr. 2025) ↗</a></li>
+      <li><a href="https://www.broadridge.com/insights/next-gen-markets-the-rise-and-reality-of-tokenization" target="_blank" rel="noopener">Broadridge: encuesta de tokenización ↗</a></li>
+      <li><a href="https://www.fireblocks.com/report/tokenization-at-investment-banks-survey-2026" target="_blank" rel="noopener">Fireblocks y SODA: encuesta a bancos de inversión 2026 ↗</a></li>
+      <li><a href="https://www.bakermckenzie.com/en/insight/publications/2025/06/tokenization-in-financial-services" target="_blank" rel="noopener">Baker McKenzie: tokenización en servicios financieros ↗</a></li>
+      <li><a href="https://finviz.com/news/356012/securitize-reports-first-quarter-2026-results" target="_blank" rel="noopener">Securitize: resultados del primer trimestre de 2026 ↗</a></li>
+      <li><a href="https://www.kucoin.com/news/flash/securitize-s-tokenized-aum-hits-4-3b-but-revenue-falls-amid-rising-costs" target="_blank" rel="noopener">Declaración del director financiero de Securitize (secundaria) ↗</a></li>
+      <li><a href="https://asfi.gob.bo/images/MARCO_NORMATIVO/SERV_FINAN_/Decreto_Supremo_5384.pdf" target="_blank" rel="noopener">ASFI: Decreto Supremo 5384 ↗</a></li>
+      <li><a href="https://publications.iadb.org/publications/english/document/The-Role-of-Capital-Markets-in-Funding-MSMEs-in-Latin-America-and-the-Caribbean.pdf" target="_blank" rel="noopener">BID: financiamiento de pymes en América Latina (cita a IFC) ↗</a></li>
+    </ol>
+  </div>
+</section>
+
+<!-- 3 · PROPUESTA -->
+<section class="band xs" id="propuesta">
+  <div class="wrap">
+    <p class="chap"><span>3</span>Qué ofrecemos</p>
+    <h2 class="rv">WaveWare: proveedor de tecnología, no entidad financiera</h2>
+    <p class="lead rv">Construimos la tecnología para quienes tienen licencia (bancos, bolsas, generadoras, acopios). <mark>Primero: trazabilidad y certificados para agro y minería en Bolivia.</mark></p>
+    <div class="pos">
+      <div class="yes rv"><h3><i>✓</i>Lo que hace</h3><ul><li>Diseño del caso de uso</li><li>Software e integración con medidores y ERP</li><li>Configuración de tokens y contratos</li><li>Paneles, seguridad y QA</li></ul></div>
+      <div class="no rv"><h3><i>✕</i>Lo que no hace sin licencia</h3><ul><li>Emitir valores</li><li>Custodiar fondos o claves de terceros</li><li>Intermediar</li><li>Prometer rendimientos</li></ul></div>
+    </div>
+    <h3 class="sub">¿Deberíamos crear un token propio?</h3>
+    <div class="ans rv"><small>Nuestra recomendación</small><b>No crear un token propio para vender. Sí construir los tokens de los activos de los clientes.</b>
+      <p>En Bolivia, el DS 5384 trata como actividad regulada «servicios financieros relacionados con la oferta de un emisor y/o venta de un activo virtual». Hace falta licencia de Empresa de Tecnología Financiera ante ASFI. Ninguno de los 13 casos exitosos depende de un token especulativo de la empresa: todos tokenizan algo real del cliente (MWh, grano, cuotas, oro). Para demos, tokens de prueba en testnet, sin valor.</p></div>
+
+    <h3 class="sub">Dónde nos beneficia entrar y cómo lo ofrecemos</h3>
+    <div class="spec">
+      <div><small>1 · Diagnóstico pagado</small><b>Caso de uso, mapa legal (con abogado) y elección de red. Precio fijo. Responde a la necesidad n.º 1: claridad.</b></div>
+      <div><small>2 · Integración de datos</small><b>Conectar medidores, silos, ERP o sistemas de almacén con el token. Es el hueco que señalan los bancos y donde WaveWare ya sabe hacer software.</b></div>
+      <div><small>3 · Kit XRPL reutilizable</small><b>Emisión MPT con autorización, credenciales KYC de un proveedor, panel y reportes. Se reutiliza de cliente en cliente.</b></div>
+      <div><small>4 · Operación mensual</small><b>Monitoreo, reportes y soporte. Es la parte recurrente: la que crece en Securitize.</b></div>
+    </div>
+    <p class="ours"><small>Nuestro análisis</small>Entrar como <mark>proveedor de tecnología de entidades con licencia</mark> (bancos, bolsas, generadoras, acopios), no como emisor. Mercados donde más rinde: certificados de energía y trazabilidad para exportación (agro, minería), y garantías verificables para crédito a pymes, donde la brecha es grande. Modelo de cobro: diagnóstico fijo + proyecto + cuota mensual.</p>
+    <h3 class="sub">En qué tecnología especializarnos</h3>
+    <div class="ans rv"><small>Nuestra recomendación</small><b>XRP Ledger con tokens MPT como especialidad; una red compatible con Ethereum como segunda opción.</b>
+      <p>XRPL trae incluidos los controles que pide un regulador (autorización, bloqueo, recuperación, tope de emisión): menos código y menos riesgo. Es la red de 4 de nuestros 13 casos, incluidos los de Argentina y Brasil, y cuesta fracciones de centavo por operación. La red compatible con Ethereum sirve cuando el token debe circular libremente, como el oro tokenizado.</p>
+      <p><b style="display:inline;font-size:inherit">El diferenciador real no es la red, sino la capa de datos</b>: que el token refleje un dato real y auditable. Conviene construirla para que funcione con cualquier red. <a href="#xrpl" style="color:#fff">Ver XRPL a fondo →</a></p></div>
+    <h3 class="sub">Cómo trabajaríamos con un cliente</h3>
+    <div class="steps">
+      <div class="stp rv"><span class="n">1</span><div><h3>Diagnóstico</h3><p>Caso de uso, prueba de utilidad, mapa legal y de datos. Termina con una decisión: seguir o no.</p><span class="t">1 sprint · 2 semanas</span></div></div>
+      <div class="stp rv"><span class="n">2</span><div><h3>Prototipo</h3><p>Demo en red de pruebas con datos simulados, como el certificado de energía de la <a href="#como">sección 4</a>.</p><span class="t">2 a 3 sprints</span></div></div>
+      <div class="stp rv"><span class="n">3</span><div><h3>Plataforma</h3><p>Producción para un cliente autorizado: portal, integraciones, KYC de terceros y auditoría.</p><span class="t">Según alcance</span></div></div>
+      <div class="stp rv"><span class="n">4</span><div><h3>Operación</h3><p>Monitoreo, soporte y mejoras.</p><span class="t">Mensual</span></div></div>
+    </div>
+    <p class="result-count">Paquetes y duraciones: propuesta nuestra, a validar por el equipo. La red (XRP Ledger, compatible con Ethereum o permisionada) se elige en el diagnóstico.</p>
+    <div class="reco rv">
+      <p class="eyebrow">Recomendación</p>
+      <h3>Empezar con trazabilidad y certificados para agroindustria, minería y energía en Bolivia.</h3>
+      <p>Hay necesidad inmediata (EUDR, exportación minera), menos carga regulatoria que vender inversiones, y casos en la región que ya funcionan. Siguiente paso: consulta legal y entrevistas con 3 a 5 posibles clientes.</p>
+    </div>
+  </div>
+</section>
+
+<!-- BOLIVIA -->
+<section id="bolivia">
+  <div class="wrap">
+    <p class="eyebrow">Dónde empezar · Bolivia y región</p>
+    <h2 class="rv">La agroindustria tiene la necesidad más urgente</h2>
+    <p class="lead rv">Prioridad por sector según nuestra valoración (aún sin entrevistas con clientes).</p>
+    <div class="prio" id="prio"></div>
+    <div class="bol-grid" style="margin-top:56px">
+      <div class="rv">
+        <h3>Marco regulatorio boliviano</h3>
+        <div class="law">
+          <div><b>BCB 082/2024</b><span>Levanta la prohibición de operar con activos virtuales.</span></div>
+          <div><b>DS 5384 (2025)</b><span>Define «activo tokenizado» y crea las Empresas de Tecnología Financiera, que necesitan licencia de ASFI como entidades financieras.</span></div>
+          <div><b>ASFI 373/2026</b><span>Reforma el reglamento. Hay un entorno controlado de pruebas.</span></div>
+          <div><b>Ley 1834</b><span>Si el token es un valor, aplica el Mercado de Valores.</span></div>
+          <div><b>UIF</b><span>Los proveedores de activos virtuales son sujetos obligados.</span></div>
+        </div>
+      </div>
+      <div class="rv">
+        <div class="alert"><strong>Pregunta legal abierta</strong>¿Necesita licencia un proveedor de software que solo sirve a entidades autorizadas? El decreto no lo aclara. Es la primera consulta a un abogado.</div>
+        <h3 style="margin-top:32px">Otros mercados</h3>
+        <div class="region" id="region"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 4 · CÓMO Y POR QUÉ -->
 <section class="dark" id="como">
   <div class="wrap">
+    <p class="chap"><span>4</span>Cómo y por qué</p>
     <p class="eyebrow">Cómo funciona · pruébalo</p>
     <h2 class="rv">Un certificado de energía, de la lectura al retiro</h2>
     <p class="lead rv">Carga lecturas de un medidor, emite <mark>un token por cada bloque de energía</mark>, transfiérelo a un comprador y retíralo. Luego intenta usarlo otra vez.</p>
@@ -607,34 +735,21 @@ body.lock{overflow:hidden}
   </div>
 </section>
 
-<!-- BOLIVIA -->
-<section class="band" id="bolivia">
+<!-- REDES Y ESTRATEGIAS -->
+<section class="band" id="redes">
   <div class="wrap">
-    <p class="eyebrow">Bolivia y región</p>
-    <h2 class="rv">La agroindustria tiene la necesidad más urgente</h2>
-    <p class="lead rv">Prioridad por sector según nuestra valoración (aún sin entrevistas con clientes).</p>
-    <div class="prio" id="prio"></div>
-    <div class="bol-grid" style="margin-top:56px">
-      <div class="rv">
-        <h3>Marco regulatorio boliviano</h3>
-        <div class="law">
-          <div><b>BCB 082/2024</b><span>Levanta la prohibición de operar con activos virtuales.</span></div>
-          <div><b>DS 5384 (2025)</b><span>Define «activo tokenizado» y crea las Empresas de Tecnología Financiera, que necesitan licencia de ASFI como entidades financieras.</span></div>
-          <div><b>ASFI 373/2026</b><span>Reforma el reglamento. Hay un entorno controlado de pruebas.</span></div>
-          <div><b>Ley 1834</b><span>Si el token es un valor, aplica el Mercado de Valores.</span></div>
-          <div><b>UIF</b><span>Los proveedores de activos virtuales son sujetos obligados.</span></div>
-        </div>
-      </div>
-      <div class="rv">
-        <div class="alert"><strong>Pregunta legal abierta</strong>¿Necesita licencia un proveedor de software que solo sirve a entidades autorizadas? El decreto no lo aclara. Es la primera consulta a un abogado.</div>
-        <h3 style="margin-top:32px">Otros mercados</h3>
-        <div class="region" id="region"></div>
-      </div>
+    <p class="eyebrow">Por dentro</p>
+    <h2 class="rv">Qué redes usan y cuándo conviene cada una</h2>
+    <p class="lead rv">Lo que ofrece cada red sale de su documentación o de los propios casos. <mark>«Cuándo conviene» es nuestro análisis.</mark> Ninguno de los casos estudiados usa Avalanche ni Solana como red principal.</p>
+    <div class="nets" id="nets"></div>
+    <div class="strat rv">
+      <h3 style="font-size:clamp(24px,3vw,32px)">Seis estrategias distintas</h3>
+      <p class="lead" style="margin-top:8px">Más importante que la red es <mark>qué hace el token</mark>: copiar un registro, circular en un mercado cerrado, circular libremente o solo dejar constancia.</p>
+      <table class="strat-t"><thead><tr><th>Estrategia</th><th>Qué es</th><th>A favor</th><th>En contra</th><th>Cuándo conviene</th><th>Casos</th></tr></thead><tbody id="strats"></tbody></table>
     </div>
   </div>
 </section>
 
-<!-- PROPUESTA -->
 <!-- XRPL A FONDO -->
 <section class="xs" id="xrpl">
   <div class="wrap">
@@ -702,88 +817,6 @@ body.lock{overflow:hidden}
   </div>
 </section>
 
-<!-- MERCADO Y ESTRATEGIA -->
-<section class="band xs" id="estrategia">
-  <div class="wrap">
-    <p class="eyebrow">Mercado y estrategia</p>
-    <h2 class="rv">Qué necesita el mercado y dónde entra WaveWare</h2>
-
-    <h3 class="sub">Lo que el mercado pide hoy</h3>
-    <div class="nums">
-      <div><b>USD 39.700 M</b><span>activos reales tokenizados que circulan (sin stablecoins), dic. 2026 · RWA.xyz</span></div>
-      <div><b>73 %</b><span>de 300 instituciones citan la incertidumbre regulatoria como su mayor freno · Broadridge 2025</span></div>
-      <div><b>USD 18,9 billones</b><span>proyección para 2033. Es una estimación de Ripple y BCG, no un hecho</span></div>
-      <div><b>≈ USD 100.000 M</b><span>brecha de financiamiento de pymes en América Latina y el Caribe · IFC</span></div>
-    </div>
-    <div class="bar2" style="margin-top:22px" aria-label="Composición del mercado tokenizado, agosto 2026">
-      <div><span>Bonos del Tesoro de EE. UU.</span><i style="width:100%"></i><span>42,7 %</span></div>
-      <div><span>Materias primas (sobre todo oro)</span><i style="width:28%"></i><span>12,1 %</span></div>
-      <div><span>Crédito privado</span><i style="width:20%"></i><span>8,4 %</span></div>
-      <div><span>Acciones y ETF</span><i style="width:14%"></i><span>6 %</span></div>
-    </div>
-    <p class="d-note">Composición según datos de RWA.xyz recogidos por un agregador (agosto de 2026). Otras fuentes difieren.</p>
-    <div class="pc" style="margin-top:18px">
-      <div class="p"><h3>Necesidades confirmadas</h3><ul><li><b>Integración e infraestructura:</b> en una encuesta a 16 bancos grandes, la demanda va por delante; faltan documentación, integración e infraestructura (SODA/Fireblocks 2026).</li><li><b>Claridad legal:</b> es el freno número uno.</li><li><b>Interoperabilidad</b> entre redes y plataformas (Baker McKenzie).</li><li><b>Garantías verificables</b> para dar crédito sobre inventario, energía o grano (casos Agrotoken y Shanghái).</li></ul></div>
-      <div class="c"><h3>Advertencias</h3><ul><li>Las encuestas son de empresas que venden tecnología de tokenización.</li><li>Lo que más crece son bonos del Tesoro y oro: activos financieros con custodia madura, no proyectos de energía.</li><li>No encontramos datos públicos sobre demanda de consultoría en Bolivia.</li></ul></div>
-    </div>
-
-    <h3 class="sub">¿Qué servicio deja más dinero?</h3>
-    <p class="lead" style="margin-top:0">El único dato público y auditado es el de <mark>Securitize</mark>, la plataforma de tokenización más grande que cotiza en bolsa. En el primer trimestre de 2026:</p>
-    <div class="bar2" aria-label="Ingresos de Securitize, primer trimestre de 2026">
-      <div class="g"><span>Administración de activos (recurrente)</span><i style="width:75%"></i><span>USD 8,3 M · +201 %</span></div>
-      <div><span>Tokenización (emisión e integración)</span><i style="width:100%"></i><span>USD 11,1 M · −1 %</span></div>
-    </div>
-    <p class="ours"><small>Lectura</small><mark>Lo que crece es el servicio recurrente</mark> (administrar fondos ya tokenizados, reportes, registro de titulares), no la emisión. Aun así, Securitize perdió USD 7,9 M ese trimestre: la tokenización por sí sola todavía no es un negocio muy rentable ni para el líder. Su director financiero dijo que hoy se cobra por muy poco del volumen que pasa por la plataforma.</p>
-
-    <h3 class="sub">¿Deberíamos crear un token propio?</h3>
-    <div class="ans rv"><small>Nuestra recomendación</small><b>No crear un token propio para vender. Sí construir los tokens de los activos de los clientes.</b>
-      <p>En Bolivia, el DS 5384 trata como actividad regulada «servicios financieros relacionados con la oferta de un emisor y/o venta de un activo virtual». Hace falta licencia de Empresa de Tecnología Financiera ante ASFI. Ninguno de los 13 casos exitosos depende de un token especulativo de la empresa: todos tokenizan algo real del cliente (MWh, grano, cuotas, oro). Para demos, tokens de prueba en testnet, sin valor.</p></div>
-
-    <h3 class="sub">Dónde nos beneficia entrar y cómo lo ofrecemos</h3>
-    <div class="spec">
-      <div><small>1 · Diagnóstico pagado</small><b>Caso de uso, mapa legal (con abogado) y elección de red. Precio fijo. Responde a la necesidad n.º 1: claridad.</b></div>
-      <div><small>2 · Integración de datos</small><b>Conectar medidores, silos, ERP o sistemas de almacén con el token. Es el hueco que señalan los bancos y donde WaveWare ya sabe hacer software.</b></div>
-      <div><small>3 · Kit XRPL reutilizable</small><b>Emisión MPT con autorización, credenciales KYC de un proveedor, panel y reportes. Se reutiliza de cliente en cliente.</b></div>
-      <div><small>4 · Operación mensual</small><b>Monitoreo, reportes y soporte. Es la parte recurrente: la que crece en Securitize.</b></div>
-    </div>
-    <p class="ours"><small>Nuestro análisis</small>Entrar como <mark>proveedor de tecnología de entidades con licencia</mark> (bancos, bolsas, generadoras, acopios), no como emisor. Mercados donde más rinde: certificados de energía y trazabilidad para exportación (agro, minería), y garantías verificables para crédito a pymes, donde la brecha es grande. Modelo de cobro: diagnóstico fijo + proyecto + cuota mensual.</p>
-    <ol class="srcs" style="margin-top:20px">
-      <li><a href="https://app.rwa.xyz/" target="_blank" rel="noopener">RWA.xyz: panorama del mercado (dato en vivo) ↗</a></li>
-      <li><a href="https://ripple.com/ripple-press/global-financial-infrastructure-entering-a-new-era/" target="_blank" rel="noopener">Ripple y BCG: proyección a 2033 (abr. 2025) ↗</a></li>
-      <li><a href="https://www.broadridge.com/insights/next-gen-markets-the-rise-and-reality-of-tokenization" target="_blank" rel="noopener">Broadridge: encuesta de tokenización ↗</a></li>
-      <li><a href="https://www.fireblocks.com/report/tokenization-at-investment-banks-survey-2026" target="_blank" rel="noopener">Fireblocks y SODA: encuesta a bancos de inversión 2026 ↗</a></li>
-      <li><a href="https://www.bakermckenzie.com/en/insight/publications/2025/06/tokenization-in-financial-services" target="_blank" rel="noopener">Baker McKenzie: tokenización en servicios financieros ↗</a></li>
-      <li><a href="https://finviz.com/news/356012/securitize-reports-first-quarter-2026-results" target="_blank" rel="noopener">Securitize: resultados del primer trimestre de 2026 ↗</a></li>
-      <li><a href="https://www.kucoin.com/news/flash/securitize-s-tokenized-aum-hits-4-3b-but-revenue-falls-amid-rising-costs" target="_blank" rel="noopener">Declaración del director financiero de Securitize (secundaria) ↗</a></li>
-      <li><a href="https://asfi.gob.bo/images/MARCO_NORMATIVO/SERV_FINAN_/Decreto_Supremo_5384.pdf" target="_blank" rel="noopener">ASFI: Decreto Supremo 5384 ↗</a></li>
-      <li><a href="https://publications.iadb.org/publications/english/document/The-Role-of-Capital-Markets-in-Funding-MSMEs-in-Latin-America-and-the-Caribbean.pdf" target="_blank" rel="noopener">BID: financiamiento de pymes en América Latina (cita a IFC) ↗</a></li>
-    </ol>
-  </div>
-</section>
-
-<section id="propuesta">
-  <div class="wrap">
-    <p class="eyebrow">Propuesta para WaveWare Solutions</p>
-    <h2 class="rv">Proveedor de tecnología, no entidad financiera</h2>
-    <div class="pos">
-      <div class="yes rv"><h3><i>✓</i>Lo que hace</h3><ul><li>Diseño del caso de uso</li><li>Software e integración con medidores y ERP</li><li>Configuración de tokens y contratos</li><li>Paneles, seguridad y QA</li></ul></div>
-      <div class="no rv"><h3><i>✕</i>Lo que no hace sin licencia</h3><ul><li>Emitir valores</li><li>Custodiar fondos o claves de terceros</li><li>Intermediar</li><li>Prometer rendimientos</li></ul></div>
-    </div>
-    <div class="steps">
-      <div class="stp rv"><span class="n">1</span><div><h3>Diagnóstico</h3><p>Caso de uso, prueba de utilidad, mapa legal y de datos. Termina con una decisión: seguir o no.</p><span class="t">1 sprint · 2 semanas</span></div></div>
-      <div class="stp rv"><span class="n">2</span><div><h3>Prototipo</h3><p>Demo en red de pruebas con datos simulados, como el certificado de energía de arriba.</p><span class="t">2 a 3 sprints</span></div></div>
-      <div class="stp rv"><span class="n">3</span><div><h3>Plataforma</h3><p>Producción para un cliente autorizado: portal, integraciones, KYC de terceros y auditoría.</p><span class="t">Según alcance</span></div></div>
-      <div class="stp rv"><span class="n">4</span><div><h3>Operación</h3><p>Monitoreo, soporte y mejoras.</p><span class="t">Mensual</span></div></div>
-    </div>
-    <p class="result-count">Paquetes y duraciones: propuesta nuestra, a validar por el equipo. La red (XRP Ledger, compatible con Ethereum o permisionada) se elige en el diagnóstico.</p>
-    <div class="reco rv">
-      <p class="eyebrow">Recomendación</p>
-      <h3>Empezar con trazabilidad y certificados para agroindustria, minería y energía en Bolivia.</h3>
-      <p>Hay necesidad inmediata (EUDR, exportación minera), menos carga regulatoria que vender inversiones, y casos en la región que ya funcionan. Siguiente paso: consulta legal y entrevistas con 3 a 5 posibles clientes.</p>
-    </div>
-  </div>
-</section>
-
 <!-- PENDIENTES Y FUENTES -->
 <section class="band" style="padding:72px 0">
   <div class="wrap">
@@ -835,6 +868,7 @@ const SC = {en:"var(--en)", dc:"var(--dc)", in:"var(--in)", co:"var(--co)"};
 
 /* Hero */
 $("#n-op").textContent = D.cases.filter(c => c.estado==="op").length;
+$("#n-op2").textContent = $("#n-op").textContent;
 $("#hero-chips").innerHTML = Object.entries(D.sectors).map(([k,s]) =>
   `<button class="chip" data-go="${k}"><i style="background:${SC[k]}"></i>${esc(s.name)} <b>${D.cases.filter(c=>c.sector===k).length} casos</b></button>`).join("");
 $("#hero-chips").addEventListener("click", e => { const b = e.target.closest("[data-go]"); if (!b) return; setFilter(b.dataset.go); $("#casos").scrollIntoView(); });
