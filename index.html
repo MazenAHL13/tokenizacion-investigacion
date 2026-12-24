@@ -11,13 +11,13 @@
 <script>document.documentElement.classList.add("js")</script>
 <style>
 :root{
-  --ink:#101418; --ink2:#3F4650; --ink3:#6B7280; --line:#10141814; --line2:#1014182e;
+  --ink:#101418; --ink2:#3F4650; --ink3:#5C6370; --line:#10141814; --line2:#1014182e;
   --bg:#FFFFFF; --band:#F4F3EF; --dark:#12161C;
   --en:#E8590C; --en-s:#FFF0E6;
-  --dc:#0C8599; --dc-s:#E3F6F8;
+  --dc:#0A7486; --dc-s:#E3F6F8;
   --in:#3B5BDB; --in-s:#EAEEFF;
-  --co:#B8860B; --co-s:#FFF6DB;
-  --op:#2F9E44; --op-s:#E6F6EA; --pi:#E67700; --pi-s:#FFF1DC;
+  --co:#8C6A0A; --co-s:#FFF6DB;
+  --op:#237A36; --op-s:#E6F6EA; --pi:#A95600; --pi-s:#FFF1DC;
   --mark:#FFE066;
   --ease:cubic-bezier(.23,1,.32,1);
   --r:18px;
@@ -150,7 +150,7 @@ header{position:sticky;top:0;z-index:30;background:#ffffffe6;backdrop-filter:blu
 .problem{display:grid;grid-template-columns:auto 1fr;gap:16px;align-items:baseline;background:#fff;border-radius:14px;padding:16px 18px}
 .problem .v{font-size:32px;font-weight:600;letter-spacing:-.04em;color:var(--c);white-space:nowrap}
 .problem p{font-size:15.5px;color:var(--ink2);line-height:1.4}
-.callout{border-left:4px solid var(--c);background:#fff;padding:16px 20px;border-radius:0 14px 14px 0;font-size:17px;font-weight:500;margin-top:16px}
+.callout{border:1.5px solid var(--c);background:#fff;padding:16px 20px;border-radius:14px;font-size:17px;font-weight:500;margin-top:16px}
 .risks{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
 .risks span{font-size:14px;font-weight:500;padding:6px 12px;border-radius:999px;background:#fff;color:var(--ink2);border:1px solid var(--line)}
 
@@ -304,7 +304,7 @@ body.lock{overflow:hidden}
 .nums div{border:1px solid var(--line);border-radius:14px;padding:16px 18px}
 .nums b{display:block;font-size:24px;font-weight:600;letter-spacing:-.03em;line-height:1.15}
 .nums span{display:block;font-size:14px;color:var(--ink3);margin-top:6px}
-.said{border-left:4px solid var(--c);padding:4px 0 4px 18px;font-size:17px}
+.said{background:var(--band);border-radius:14px;padding:16px 18px;font-size:17px}
 .said small,.ours small{display:block;font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--ink3);margin-bottom:4px}
 .ours{margin-top:14px;background:var(--band);border-radius:14px;padding:16px 18px;font-size:17px}
 .ours small{color:var(--in)}
@@ -391,6 +391,29 @@ a.key:hover{border-color:var(--ink);transform:translateY(-2px)}
 @media (min-width:860px){.routes{grid-template-columns:1fr 1fr}}
 @media (max-width:560px){.bar2 div{grid-template-columns:1fr auto}.bar2 div span:first-child{grid-column:1/-1}}
 
+
+/* Pulido para lectura ejecutiva */
+.meta{margin-top:18px;font-size:14px;color:var(--ink3)}
+h2 .dot{display:inline-block;width:.42em;height:.42em;border-radius:50%;background:var(--c);margin-right:.35em;vertical-align:.12em}
+.simple{display:grid;gap:10px;margin-top:16px;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr))}
+.simple div{background:var(--band);border-radius:14px;padding:16px 18px}
+.simple small{display:block;font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--ink3);margin-bottom:4px}
+.simple p{font-size:16.5px;line-height:1.5}
+.lesson-d{margin-top:14px;font-size:17px}
+details.fx{margin-top:20px;border:1px solid var(--line2);border-radius:14px;background:#fff}
+details.fx > summary{cursor:pointer;list-style:none;padding:14px 18px;font-weight:600;font-size:15.5px;display:flex;justify-content:space-between;gap:12px;align-items:center}
+details.fx > summary::-webkit-details-marker{display:none}
+details.fx > summary::after{content:"";width:9px;height:9px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(45deg);transition:transform .25s var(--ease);flex:none;margin-top:-4px}
+details.fx[open] > summary::after{transform:rotate(225deg);margin-top:4px}
+details.fx > summary:hover{background:var(--band);border-radius:14px}
+details.fx > :not(summary){margin:0 18px 18px}
+details.fx.big > summary{font-size:clamp(18px,2vw,21px);padding:18px 22px}
+.chap-n{display:inline-grid;place-items:center;width:1.25em;height:1.25em;border-radius:50%;background:var(--ink);color:#fff;font-size:.62em;vertical-align:.18em;margin-right:.4em;letter-spacing:0}
+.dark .chap-n{background:#fff;color:var(--ink)}
+.dark mark{color:#fff}
+::selection{background:#FFE066;color:var(--ink)}
+.d-sec > h2 small{display:none}
+
 /* Revelado */
 .js .rv{opacity:0;transform:translateY(18px);transition:opacity .7s var(--ease),transform .7s var(--ease)}
 .js .rv.in-view{opacity:1;transform:none}
@@ -442,9 +465,9 @@ a.key:hover{border-color:var(--ink);transform:translateY(-2px)}
 <!-- HERO -->
 <section class="hero">
   <div class="wrap">
-    <p class="eyebrow">Investigación · Corte 23 de diciembre de 2026</p>
     <h1>La tokenización <span class="hl">ya funciona</span> en energía y materias primas</h1>
     <p class="lead">Revisamos qué se está haciendo en el mundo en <strong>energía, centros de datos, infraestructura y commodities</strong>, qué permite la regulación en Bolivia y cómo podría ofrecerlo WaveWare Solutions.</p>
+    <p class="meta">Informe de investigación para WaveWare Solutions · Corte: 23 de diciembre de 2026 · Lectura: 10 minutos</p>
     <div class="sector-chips" id="hero-chips"></div>
     <div class="stats">
       <div class="stat"><div class="v num" id="n-op">–</div><p class="l">casos <strong>operando hoy</strong> entre los analizados</p></div>
@@ -470,8 +493,7 @@ a.key:hover{border-color:var(--ink);transform:translateY(-2px)}
 <!-- LO ESENCIAL -->
 <section class="band" id="claves">
   <div class="wrap">
-    <p class="eyebrow">Lo esencial en 1 minuto</p>
-    <h2 class="rv">Seis conclusiones de la investigación</h2>
+    <h2 class="rv">Lo esencial en seis conclusiones</h2>
     <div class="keys">
       <a class="key rv" href="#como"><small>Qué es</small><h3>Una <mark>ficha digital</mark> que representa algo real</h3><p>1 MWh, 1 tonelada de grano, una cuota de fondo, una onza de oro. Sirve cuando <b>varias partes deben confiar en el mismo registro</b>.</p><span class="go">Cómo funciona →</span></a>
       <a class="key rv" href="#casos"><small>Ejemplos</small><h3><span class="num" id="n-op2">7</span> casos <mark>ya operan</mark>, varios en la región</h3><p>Enertoken (energía, Argentina, &gt; USD 800 M), Agrotoken (grano, Argentina), CSD BR (fondos, Brasil), PAXG (oro).</p><span class="go">Ver los 13 casos →</span></a>
@@ -488,8 +510,8 @@ a.key:hover{border-color:var(--ink);transform:translateY(-2px)}
 <!-- 1 · EJEMPLOS -->
 <section id="casos">
   <div class="wrap">
-    <p class="chap"><span>1</span>Ejemplos</p>
-    <h2 class="rv">Casos reales, por sector</h2>
+    
+    <h2 class="rv"><span class="chap-n" aria-hidden="true">1</span>Casos reales, por sector</h2>
     <p class="lead rv">Cada caso responde tres preguntas: <mark>qué problema había</mark>, qué hicieron y <mark>por qué la tokenización ayuda</mark> (o no). Filtra por sector o muestra solo lo que ya está en operación. <strong>Haz clic en un caso</strong> para ver cómo funciona por dentro: qué red usa, cómo y por qué.</p>
     <p class="gloss-t">Antes de leer: seis palabras que vas a ver</p>
     <div class="gloss" id="gloss"></div>
@@ -503,8 +525,8 @@ a.key:hover{border-color:var(--ink);transform:translateY(-2px)}
 <!-- SECTOR: CENTROS DE DATOS -->
 <section class="sector band dc" id="sector-dc">
   <div class="wrap">
-    <p class="eyebrow"><i></i>Sector · Centros de datos</p>
-    <h2 class="rv">La demanda eléctrica se duplica. Probar qué energía se usa será clave.</h2>
+    <h2 class="rv"><i class="dot"></i>Centros de datos</h2>
+    <p class="lead rv">La demanda eléctrica se duplica. Probar qué energía se usa será clave.</p>
     <div class="sec-grid">
       <div>
         <div class="panel rv chart">
@@ -537,8 +559,8 @@ a.key:hover{border-color:var(--ink);transform:translateY(-2px)}
 <!-- SECTOR: ENERGÍA -->
 <section class="sector en" id="sector-en">
   <div class="wrap">
-    <p class="eyebrow"><i></i>Sector · Energía e infraestructura</p>
-    <h2 class="rv">Funciona para contratos y certificados. No resuelve la falta de redes.</h2>
+    <h2 class="rv"><i class="dot"></i>Energía e infraestructura</h2>
+    <p class="lead rv">Funciona para contratos y certificados. No resuelve la falta de redes.</p>
     <div class="sec-grid">
       <div class="rv">
         <h3 style="margin-bottom:14px">Usos y su estado</h3>
@@ -562,8 +584,8 @@ a.key:hover{border-color:var(--ink);transform:translateY(-2px)}
 <!-- SECTOR: COMMODITIES -->
 <section class="sector band co" id="sector-co">
   <div class="wrap">
-    <p class="eyebrow"><i></i>Sector · Commodities</p>
-    <h2 class="rv">Hoy es casi todo oro. Metales industriales y agro están empezando.</h2>
+    <h2 class="rv"><i class="dot"></i>Commodities</h2>
+    <p class="lead rv">Hoy es casi todo oro. Metales industriales y agro están empezando.</p>
     <div class="sec-grid">
       <div class="panel rv">
         <div class="bignum num">~USD 5.000 M</div>
@@ -584,8 +606,8 @@ a.key:hover{border-color:var(--ink);transform:translateY(-2px)}
 <span id="estrategia" aria-hidden="true"></span>
 <section class="xs" id="mercado">
   <div class="wrap">
-    <p class="chap"><span>2</span>Mercado</p>
-    <h2 class="rv">Dónde está la demanda y qué servicio deja más dinero</h2>
+    
+    <h2 class="rv"><span class="chap-n" aria-hidden="true">2</span>Dónde está la demanda y qué servicio deja más dinero</h2>
     <p class="lead rv"><mark>Lo que más crece no es emitir tokens, sino operarlos</mark>: integrar datos, administrar y reportar cada mes. Y el mayor freno del mercado es la claridad legal.</p>
 
     <h3 class="sub">Lo que el mercado pide hoy</h3>
@@ -615,7 +637,8 @@ a.key:hover{border-color:var(--ink);transform:translateY(-2px)}
     </div>
     <p class="ours"><small>Lectura</small><mark>Lo que crece es el servicio recurrente</mark> (administrar fondos ya tokenizados, reportes, registro de titulares), no la emisión. Aun así, Securitize perdió USD 7,9 M ese trimestre: la tokenización por sí sola todavía no es un negocio muy rentable ni para el líder. Su director financiero dijo que hoy se cobra por muy poco del volumen que pasa por la plataforma.</p>
 
-    <ol class="srcs" style="margin-top:20px">
+    <details class="fx"><summary>Fuentes del mercado (9)</summary>
+    <ol class="srcs">
       <li><a href="https://app.rwa.xyz/" target="_blank" rel="noopener">RWA.xyz: panorama del mercado (dato en vivo) ↗</a></li>
       <li><a href="https://ripple.com/ripple-press/global-financial-infrastructure-entering-a-new-era/" target="_blank" rel="noopener">Ripple y BCG: proyección a 2033 (abr. 2025) ↗</a></li>
       <li><a href="https://www.broadridge.com/insights/next-gen-markets-the-rise-and-reality-of-tokenization" target="_blank" rel="noopener">Broadridge: encuesta de tokenización ↗</a></li>
@@ -626,14 +649,15 @@ a.key:hover{border-color:var(--ink);transform:translateY(-2px)}
       <li><a href="https://asfi.gob.bo/images/MARCO_NORMATIVO/SERV_FINAN_/Decreto_Supremo_5384.pdf" target="_blank" rel="noopener">ASFI: Decreto Supremo 5384 ↗</a></li>
       <li><a href="https://publications.iadb.org/publications/english/document/The-Role-of-Capital-Markets-in-Funding-MSMEs-in-Latin-America-and-the-Caribbean.pdf" target="_blank" rel="noopener">BID: financiamiento de pymes en América Latina (cita a IFC) ↗</a></li>
     </ol>
+    </details>
   </div>
 </section>
 
 <!-- 3 · PROPUESTA -->
 <section class="band xs" id="propuesta">
   <div class="wrap">
-    <p class="chap"><span>3</span>Qué ofrecemos</p>
-    <h2 class="rv">WaveWare: proveedor de tecnología, no entidad financiera</h2>
+    
+    <h2 class="rv"><span class="chap-n" aria-hidden="true">3</span>WaveWare: proveedor de tecnología, no entidad financiera</h2>
     <p class="lead rv">Construimos la tecnología para quienes tienen licencia (bancos, bolsas, generadoras, acopios). <mark>Primero: trazabilidad y certificados para agro y minería en Bolivia.</mark></p>
     <div class="pos">
       <div class="yes rv"><h3><i>✓</i>Lo que hace</h3><ul><li>Diseño del caso de uso</li><li>Software e integración con medidores y ERP</li><li>Configuración de tokens y contratos</li><li>Paneles, seguridad y QA</li></ul></div>
@@ -664,8 +688,7 @@ a.key:hover{border-color:var(--ink);transform:translateY(-2px)}
     </div>
     <p class="result-count">Paquetes y duraciones: propuesta nuestra, a validar por el equipo. La red (XRP Ledger, compatible con Ethereum o permisionada) se elige en el diagnóstico.</p>
     <div class="reco rv">
-      <p class="eyebrow">Recomendación</p>
-      <h3>Empezar con trazabilidad y certificados para agroindustria, minería y energía en Bolivia.</h3>
+      <h3>Recomendación: empezar con trazabilidad y certificados para agroindustria, minería y energía en Bolivia.</h3>
       <p>Hay necesidad inmediata (EUDR, exportación minera), menos carga regulatoria que vender inversiones, y casos en la región que ya funcionan. Siguiente paso: consulta legal y entrevistas con 3 a 5 posibles clientes.</p>
     </div>
   </div>
@@ -674,8 +697,7 @@ a.key:hover{border-color:var(--ink);transform:translateY(-2px)}
 <!-- BOLIVIA -->
 <section id="bolivia">
   <div class="wrap">
-    <p class="eyebrow">Dónde empezar · Bolivia y región</p>
-    <h2 class="rv">La agroindustria tiene la necesidad más urgente</h2>
+    <h2 class="rv">Dónde empezar: en Bolivia, la agroindustria es lo más urgente</h2>
     <p class="lead rv">Prioridad por sector según nuestra valoración (aún sin entrevistas con clientes).</p>
     <div class="prio" id="prio"></div>
     <div class="bol-grid" style="margin-top:56px">
@@ -701,9 +723,8 @@ a.key:hover{border-color:var(--ink);transform:translateY(-2px)}
 <!-- 4 · CÓMO Y POR QUÉ -->
 <section class="dark" id="como">
   <div class="wrap">
-    <p class="chap"><span>4</span>Cómo y por qué</p>
-    <p class="eyebrow">Cómo funciona · pruébalo</p>
-    <h2 class="rv">Un certificado de energía, de la lectura al retiro</h2>
+    
+    <h2 class="rv"><span class="chap-n" aria-hidden="true">4</span>Un certificado de energía, de la lectura al retiro</h2>
     <p class="lead rv">Carga lecturas de un medidor, emite <mark>un token por cada bloque de energía</mark>, transfiérelo a un comprador y retíralo. Luego intenta usarlo otra vez.</p>
     <div class="lane-wrap rv">
       <div class="demo-bar">
@@ -727,7 +748,6 @@ a.key:hover{border-color:var(--ink);transform:translateY(-2px)}
 <!-- PRUEBA DE UTILIDAD -->
 <section id="prueba">
   <div class="wrap">
-    <p class="eyebrow">Antes de tokenizar</p>
     <h2 class="rv">¿Realmente hace falta blockchain?</h2>
     <p class="lead rv">Cuatro preguntas. Si fallan la 1 o la 2, <mark>una base de datos normal probablemente baste</mark>.</p>
     <div class="quiz" id="quiz"></div>
@@ -738,23 +758,20 @@ a.key:hover{border-color:var(--ink);transform:translateY(-2px)}
 <!-- REDES Y ESTRATEGIAS -->
 <section class="band" id="redes">
   <div class="wrap">
-    <p class="eyebrow">Por dentro</p>
     <h2 class="rv">Qué redes usan y cuándo conviene cada una</h2>
     <p class="lead rv">Lo que ofrece cada red sale de su documentación o de los propios casos. <mark>«Cuándo conviene» es nuestro análisis.</mark> Ninguno de los casos estudiados usa Avalanche ni Solana como red principal.</p>
     <div class="nets" id="nets"></div>
-    <div class="strat rv">
-      <h3 style="font-size:clamp(24px,3vw,32px)">Seis estrategias distintas</h3>
+    <details class="fx big strat"><summary>Seis estrategias distintas: qué hace el token en cada caso</summary>
       <p class="lead" style="margin-top:8px">Más importante que la red es <mark>qué hace el token</mark>: copiar un registro, circular en un mercado cerrado, circular libremente o solo dejar constancia.</p>
       <table class="strat-t"><thead><tr><th>Estrategia</th><th>Qué es</th><th>A favor</th><th>En contra</th><th>Cuándo conviene</th><th>Casos</th></tr></thead><tbody id="strats"></tbody></table>
-    </div>
+    </details>
   </div>
 </section>
 
 <!-- XRPL A FONDO -->
 <section class="xs" id="xrpl">
   <div class="wrap">
-    <p class="eyebrow">XRP Ledger a fondo</p>
-    <h2 class="rv">Por qué aparece tanto XRPL y cómo se crea un token en ella</h2>
+    <h2 class="rv">XRP Ledger a fondo: por qué aparece tanto y cómo se crea un token</h2>
     <p class="lead rv">4 de los 13 casos usan XRP Ledger: Enertoken, RZK, CSD BR y Enerdex. La red tenía unos <mark>USD 4.180 M en activos reales tokenizados</mark> a mediados de 2026, unas 28 veces más que un año antes. Pero ojo: <mark>casi todo ese valor es «representado»</mark> (registros que no se transfieren libremente). Solo el token de energía JMWH aportaba más de USD 2.000 M.</p>
 
     <div class="whatis rv">
@@ -784,7 +801,7 @@ a.key:hover{border-color:var(--ink);transform:translateY(-2px)}
       <div class="c"><h3>Límites a vigilar</h3><ul><li>Los MPT aún no se negocian en el exchange nativo (la norma XLS-82 sigue en borrador).</li><li>Poca lógica a medida: no hay contratos inteligentes generales en la red principal (existe una cadena lateral compatible con Ethereum).</li><li>El protocolo de préstamos (XLS-66) estaba en votación; no confirmamos que esté activo.</li><li>Mucho valor publicitado es de pocos emisores y no circula.</li></ul></div>
     </div>
 
-    <h3 class="sub">Cómo se crea un token en XRPL, paso a paso</h3>
+    <details class="fx big"><summary>Cómo se crea un token en XRPL, paso a paso</summary>
     <p class="lead" style="margin-top:0">Hay dos caminos. Ambos se prueban primero en la <mark>red de pruebas (testnet)</mark>, gratis, antes de pasar a la red principal.</p>
     <div class="routes">
       <div class="route rv"><h4>Camino A · Multi-Purpose Token (MPT)</h4><p class="when">Recomendado para activos regulados: el más nuevo y simple.</p>
@@ -804,8 +821,10 @@ a.key:hover{border-color:var(--ink);transform:translateY(-2px)}
           <li>La cuenta fría envía los tokens a la caliente; esta los distribuye.</li>
         </ol></div>
     </div>
+    </details>
     <p class="ours"><small>Nuestro análisis</small>La parte técnica es lo fácil: emitir un token toma minutos. Lo difícil y lo que se cobra es todo lo demás: <mark>el contrato legal que define qué representa el token, de dónde salen los datos (medidores, silos, ERP), quién custodia las claves</mark> (firma múltiple, custodio con licencia) y cómo se audita.</p>
-    <ol class="srcs" style="margin-top:20px">
+    <details class="fx"><summary>Fuentes de XRPL (7)</summary>
+    <ol class="srcs">
       <li><a href="https://xrpl.org/docs/concepts/tokens/fungible-tokens/multi-purpose-tokens" target="_blank" rel="noopener">XRPL.org: Multi-Purpose Tokens ↗</a></li>
       <li><a href="https://xrpl.org/docs/tutorials/how-tos/use-tokens/issue-a-fungible-token" target="_blank" rel="noopener">XRPL.org: tutorial «Issue a Fungible Token» ↗</a></li>
       <li><a href="https://xrpl.org/docs/concepts/accounts/reserves" target="_blank" rel="noopener">XRPL.org: reservas ↗</a></li>
@@ -814,6 +833,7 @@ a.key:hover{border-color:var(--ink);transform:translateY(-2px)}
       <li><a href="https://app.rwa.xyz/networks/xrp-ledger" target="_blank" rel="noopener">RWA.xyz: activos en XRP Ledger (dato en vivo) ↗</a></li>
       <li><a href="https://www.kucoin.com/news/flash/xrp-ledger-s-tokenized-rwa-surpasses-4-18b-28x-growth-in-a-year" target="_blank" rel="noopener">KuCoin News: USD 4.180 M en XRPL, jun. 2026 (secundaria) ↗</a></li>
     </ol>
+    </details>
   </div>
 </section>
 
@@ -880,10 +900,7 @@ $("#cases").innerHTML = D.cases.map(c => `
     <div><h3>${esc(c.name)}</h3><p class="org">${esc(c.org)}</p></div>
     <p class="fact">${esc(c.plain)}</p>
     <div class="flow" aria-label="Cómo funciona, paso a paso">${c.flow.map(esc).map(f=>`<span>${f}</span>`).join("<em>→</em>")}</div>
-    <div class="blk"><small>El problema</small><p>${esc(c.problem)}</p></div>
-    <div class="blk"><small>Qué hicieron</small><p>${esc(c.how)}</p></div>
     <div class="blk why"><small>${esc(c.whyLabel || "Por qué con tokenización")}</small><p>${esc(c.why)}</p></div>
-    <p class="lesson"><small>Lección</small>${esc(c.lesson)}</p>
     <button class="more" data-open="${slug(c.name)}">Ver cómo funciona por dentro <span>→</span></button>
     <p>${c.src ? `<a class="src" href="${esc(c.src)}" target="_blank" rel="noopener">Ver fuente ↗</a>` : ""}${c.srcNote ? ` <span class="src" style="border:0">· ${esc(c.srcNote)}</span>` : ""}</p>
   </article>`).join("");
@@ -1012,6 +1029,11 @@ function renderDetail(sl){
     <p class="plain">${esc(c.plain)}</p>
   </div></div>
   <div class="d-body ${c.sector}"><div class="wrap">
+    <div class="d-sec"><h2><small>En simple</small>Qué problema resuelve</h2>
+      <div class="flow" aria-label="Cómo funciona, paso a paso">${c.flow.map(esc).map(f=>`<span>${f}</span>`).join("<em>→</em>")}</div>
+      <div class="simple"><div><small>El problema</small><p>${esc(c.problem)}</p></div><div><small>Qué hicieron</small><p>${esc(c.how)}</p></div><div><small>${esc(c.whyLabel || "Por qué con tokenización")}</small><p>${esc(c.why)}</p></div></div>
+      <p class="lesson-d"><b>Lección:</b> ${esc(c.lesson)}</p>
+    </div>
     <div class="d-sec"><h2><small>Ficha técnica</small>Qué usan</h2>
       <div class="spec"><div><small>Red</small><b>${esc(t.red)}</b></div><div><small>Tipo de token</small><b>${esc(t.estandar)}</b></div><div><small>Modelo</small><b>${esc(t.modelo)}</b></div></div>
     </div>
